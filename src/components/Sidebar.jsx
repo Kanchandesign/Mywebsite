@@ -15,8 +15,7 @@ function Sidebar({ setShowAbout, showAbout }) {
           <h1 className="name">Kanchan Singh</h1>
           
           <p className="bio">
-            UX Designer specialized in architecting scalable ecosystems for high-growth companies. 
-            Formally at Modal. I bridge gap between complex technical infrastructure and intuitive user experience to drive multi-million dollar business impact.
+            Product Designer specializing in AI-powered products, SaaS, and complex workflows. I turn technical complexity into intuitive, scalable user experiences through strong product thinking, interaction design, and systems thinking—bridging user needs, business goals, and engineering realities.
           </p>
 
           {/* Social Links */}
