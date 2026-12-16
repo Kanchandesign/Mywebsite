@@ -240,7 +240,7 @@ function NarrativeSection({ section, index }) {
   )
 }
 
-function CaseStudy({ project, caseStudy, onBack }) {
+function CaseStudy({ project, caseStudy, onBack, variant }) {
   const contents = caseStudy.contents || []
   const [activeId, setActiveId] = useState(contents[0]?.id ?? 'summary')
   const clickingRef = useRef(false)
@@ -308,15 +308,22 @@ function CaseStudy({ project, caseStudy, onBack }) {
 
   const scrollTo = (id) => {
     const el = document.getElementById(`cs-${id}`)
+    if (!el) return
     const root = getScrollRoot()
-    if (!el || !root) return
 
     clickingRef.current = true
     setActiveId(id)
 
-    const top =
-      el.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 28
-    root.scrollTo({ top, behavior: 'smooth' })
+    if (root) {
+      const top =
+        el.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 28
+      root.scrollTo({ top, behavior: 'smooth' })
+    } else {
+      // Page-level scrolling (new homepage layout): clear the fixed nav bar.
+      const navOffset = variant === 'home' ? 120 : 28
+      const top = el.getBoundingClientRect().top + window.scrollY - navOffset
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
 
     window.setTimeout(() => {
       clickingRef.current = false
@@ -569,59 +576,63 @@ function CaseStudy({ project, caseStudy, onBack }) {
             </>
           )}
 
-          <section className="cs-cta cs-reveal">
-            <p className="cs-cta__label">Got an idea?</p>
-            <a className="cs-cta__btn" href="mailto:kanchandecmeber2002@gmail.com">
-              <span className="cs-dice" data-text="Let's talk">
-                <span>Let&apos;s talk</span>
-              </span>
-            </a>
-          </section>
+          {variant !== 'home' && (
+            <>
+              <section className="cs-cta cs-reveal">
+                <p className="cs-cta__label">Got an idea?</p>
+                <a className="cs-cta__btn" href="mailto:kanchandecmeber2002@gmail.com">
+                  <span className="cs-dice" data-text="Let's talk">
+                    <span>Let&apos;s talk</span>
+                  </span>
+                </a>
+              </section>
 
-          <footer className="cs-footer cs-reveal">
-            <div>
-              <p className="cs-footer__heading">Sitemaps</p>
-              <button type="button" className="cs-footer__link" onClick={onBack}>
-                Home
-              </button>
-            </div>
-            <div>
-              <p className="cs-footer__heading">Socials</p>
-              <a
-                href="https://www.behance.net/kanchansingh11"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cs-footer__link-anim"
-              >
-                Behance
-              </a>
-              <a
-                href="https://dribbble.com/KanchanS19"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cs-footer__link-anim"
-              >
-                Dribbble
-              </a>
-              <a
-                href="https://www.linkedin.com/in/kanchan-singh-b3b002236"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cs-footer__link-anim"
-              >
-                LinkedIn
-              </a>
-            </div>
-            <div>
-              <p className="cs-footer__heading">Contact</p>
-              <a href="mailto:kanchandecmeber2002@gmail.com" className="cs-footer__link-anim">
-                kanchandecmeber2002@gmail.com
-              </a>
-            </div>
-            <p className="cs-footer__copy">
-              © {new Date().getFullYear()} Kanchan Singh. All Rights Reserved.
-            </p>
-          </footer>
+              <footer className="cs-footer cs-reveal">
+                <div>
+                  <p className="cs-footer__heading">Sitemaps</p>
+                  <button type="button" className="cs-footer__link" onClick={onBack}>
+                    Home
+                  </button>
+                </div>
+                <div>
+                  <p className="cs-footer__heading">Socials</p>
+                  <a
+                    href="https://www.behance.net/kanchansingh11"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cs-footer__link-anim"
+                  >
+                    Behance
+                  </a>
+                  <a
+                    href="https://dribbble.com/KanchanS19"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cs-footer__link-anim"
+                  >
+                    Dribbble
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/kanchan-singh-b3b002236"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cs-footer__link-anim"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
+                <div>
+                  <p className="cs-footer__heading">Contact</p>
+                  <a href="mailto:kanchandecmeber2002@gmail.com" className="cs-footer__link-anim">
+                    kanchandecmeber2002@gmail.com
+                  </a>
+                </div>
+                <p className="cs-footer__copy">
+                  © {new Date().getFullYear()} Kanchan Singh. All Rights Reserved.
+                </p>
+              </footer>
+            </>
+          )}
         </div>
       </div>
     </article>
@@ -646,7 +657,7 @@ function ImageGalleryFallback({ project, galleryImages }) {
   )
 }
 
-function ProjectDetail({ project, onBack }) {
+function ProjectDetail({ project, onBack, variant }) {
   const {
     title = '',
     image,
@@ -668,7 +679,7 @@ function ProjectDetail({ project, onBack }) {
   if (caseStudy) {
     return (
       <section className="project-detail project-detail--case-study">
-        <CaseStudy project={project} caseStudy={caseStudy} onBack={onBack} />
+        <CaseStudy project={project} caseStudy={caseStudy} onBack={onBack} variant={variant} />
       </section>
     )
   }
