@@ -1,5 +1,5 @@
 import { capabilities, contactEmail, skills } from './homeData'
-import { CircleText } from './ui'
+import { Button, CircleText } from './ui'
 
 function About() {
   return (
@@ -60,6 +60,10 @@ function About() {
                 </li>
               ))}
             </ul>
+
+            <div className="h-about__more">
+              <Button href="#about-me">More about me</Button>
+            </div>
           </div>
         </div>
 

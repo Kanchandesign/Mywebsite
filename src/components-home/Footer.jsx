@@ -33,7 +33,7 @@ function Footer() {
           <p>© {new Date().getFullYear()} Kanchan Singh. All rights reserved.</p>
           <nav className="h-footer__nav" aria-label="Footer">
             <a href="#work">Portfolio</a>
-            <a href="#about">About Me</a>
+            <a href="#about-me">About Me</a>
           </nav>
         </div>
       </div>

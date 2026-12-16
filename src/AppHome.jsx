@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './AppHome.css'
 import './CaseStudyHome.css'
+import './AboutPageHome.css'
 import Nav from './components-home/Nav'
 import Hero from './components-home/Hero'
 import Work from './components-home/Work'
@@ -9,15 +10,19 @@ import Process from './components-home/Process'
 import About from './components-home/About'
 import Blog from './components-home/Blog'
 import Footer from './components-home/Footer'
+import AboutPage from './components-home/AboutPage'
 import { Button } from './components-home/ui'
 import ProjectDetail from './components/ProjectDetail'
 import { projects } from './data/projects'
 
-// Case studies live at #case-<projectId> so they can be linked to and the browser
-// Back button works. Any other hash (#work, #about…) is a homepage section.
-function projectIdFromHash() {
-  const match = window.location.hash.match(/^#case-(\d+)$/)
-  return match ? Number(match[1]) : null
+// Pages live in the hash so they can be linked to and the browser Back button works:
+// #case-<projectId> is a case study, #about-me the About page. Any other hash
+// (#work, #about…) is a section of the homepage.
+function pageFromHash() {
+  const hash = window.location.hash
+  if (hash === '#about-me') return 'about'
+  const match = hash.match(/^#case-(\d+)$/)
+  return match ? `case-${match[1]}` : null
 }
 
 function scrollToHashTarget() {
@@ -28,18 +33,20 @@ function scrollToHashTarget() {
 }
 
 function AppHome() {
-  const [selectedProjectId, setSelectedProjectId] = useState(projectIdFromHash)
-  const selectedProject = projects.find((p) => p.id === selectedProjectId) ?? null
+  const [page, setPage] = useState(pageFromHash)
+  const selectedProject = page?.startsWith('case-')
+    ? projects.find((p) => `case-${p.id}` === page) ?? null
+    : null
 
   useEffect(() => {
     const onHashChange = () => {
-      const id = projectIdFromHash()
-      setSelectedProjectId((prev) => {
-        // Leaving a case study: the homepage section isn't in the DOM until it re-renders.
-        if (prev !== null && id === null) window.setTimeout(scrollToHashTarget, 0)
-        return id
+      const next = pageFromHash()
+      setPage((prev) => {
+        // Back on the homepage: its sections aren't in the DOM until it re-renders.
+        if (prev !== null && next === null) window.setTimeout(scrollToHashTarget, 0)
+        return next
       })
-      if (id !== null) window.scrollTo({ top: 0, behavior: 'instant' })
+      if (next !== null) window.scrollTo({ top: 0, behavior: 'instant' })
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
@@ -55,7 +62,9 @@ function AppHome() {
   return (
     <div className="home">
       <Nav />
-      {selectedProject ? (
+      {page === 'about' ? (
+        <AboutPage />
+      ) : selectedProject ? (
         <main className="h-case">
           <div className="h-container h-case__top">
             <Button onClick={backToWork}>← Back to work</Button>
