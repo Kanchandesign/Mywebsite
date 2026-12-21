@@ -374,12 +374,13 @@ const LANDMARKS = {
   ),
 }
 
-export function MissionIsland({ prop }) {
+export function MissionIsland({ prop, children }) {
   return (
     <svg className="st-isle__svg" viewBox="0 0 900 800" aria-hidden="true">
       <path d="M36 500C60 580 160 590 250 630C340 672 420 770 520 750C620 730 660 660 740 620C820 580 850 550 866 500Z" fill={g('pink')} />
       <path d="M250 630C300 590 300 540 330 510M520 750C550 660 620 610 640 520M400 700C410 640 440 600 440 540" fill="none" stroke="#fff" strokeOpacity="0.28" strokeWidth="14" strokeLinecap="round" />
       {LANDMARKS[prop]}
+      {children}
       <rect x="20" y="440" width="860" height="92" rx="46" fill={g('mint')} />
       <path d="M80 458H700" stroke="#fff" strokeOpacity="0.5" strokeWidth="9" strokeLinecap="round" />
       {[[40, -30], [60, 8], [232, -16], [250, 20], [650, -20], [668, 14], [842, 28]].map(([x, r], i) => (

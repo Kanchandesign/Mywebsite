@@ -71,11 +71,11 @@ function Prose({ text, className = 'cs-prose' }) {
   )
 }
 
-function NarrativeSection({ section, index }) {
-  const n = String(index + 1).padStart(2, '0')
+/** Everything inside a case-study section except its heading. Also used by case/CasePage.jsx. */
+export function NarrativeBody({ section }) {
   const listClass = (section.list || []).length > 6 ? 'cs-list cs-list--columns' : 'cs-list'
 
-  const body = (
+  return (
     <>
       {section.eyebrow && <p className="cs-eyebrow">{section.eyebrow}</p>}
       {section.lead && (
@@ -219,6 +219,11 @@ function NarrativeSection({ section, index }) {
       {section.closing && <Prose className="cs-prose cs-prose--emphasis" text={section.closing} />}
     </>
   )
+}
+
+function NarrativeSection({ section, index }) {
+  const n = String(index + 1).padStart(2, '0')
+  const body = <NarrativeBody section={section} />
 
   return (
     <section

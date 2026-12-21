@@ -1,15 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './AppHome.css'
-import './CaseStudyHome.css'
 import './AboutPageHome.css'
 import Nav from './components-home/Nav'
-import Footer from './components-home/Footer'
 import AboutPage from './components-home/AboutPage'
-import { Button } from './components-home/ui'
-import ProjectDetail from './components/ProjectDetail'
 import { projects } from './data/projects'
 
 const Story = lazy(() => import('./story/Story'))
+const CasePage = lazy(() => import('./case/CasePage'))
 
 // The homepage is the animated story; case studies and the About page are regular pages.
 // #case-<projectId> is a case study, #about-me the About page, any other hash a story chapter.
@@ -48,32 +45,33 @@ function AppStory() {
     )
   }
 
-  // A chapter picked from this page's menu should win over the remembered position
+  // A chapter picked from this page's menu should win over the remembered position;
+  // moving between missions keeps it
   const onNav = (e) => {
     const href = e.target.closest?.('a[href^="#"]')?.getAttribute('href')
-    if (href) savedScroll.current = null
+    if (href && !href.startsWith('#case-')) savedScroll.current = null
   }
-  const backToWork = () => {
-    window.location.hash = 'work'
+
+  if (project) {
+    return (
+      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff9fd' }} />}>
+        <div onClick={onNav}>
+          <CasePage
+            key={project.id}
+            project={project}
+            onBack={() => {
+              window.location.hash = 'work'
+            }}
+          />
+        </div>
+      </Suspense>
+    )
   }
 
   return (
     <div className="home" onClick={onNav}>
       <Nav />
-      {page === 'about' ? (
-        <AboutPage />
-      ) : (
-        <>
-          <main className="h-case">
-            <div className="h-container h-case__top">
-              <Button onClick={backToWork}>← Back to the map</Button>
-              <p className="h-case__eyebrow">{project.title}</p>
-            </div>
-            <ProjectDetail project={project} onBack={backToWork} variant="home" />
-          </main>
-          <Footer />
-        </>
-      )}
+      <AboutPage />
     </div>
   )
 }

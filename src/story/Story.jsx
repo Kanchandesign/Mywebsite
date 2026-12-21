@@ -62,7 +62,6 @@ function Story({ onOpenProject, savedScroll }) {
     const id = window.location.hash.slice(1)
     if (savedScroll.current !== null) {
       const y = savedScroll.current
-      savedScroll.current = null
       if (lenisRef.current) lenisRef.current.scrollTo(y, { immediate: true, force: true })
       else window.scrollTo({ top: y, behavior: 'instant' })
     } else if (id) goTo(id, true)
