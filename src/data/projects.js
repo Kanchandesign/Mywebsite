@@ -964,6 +964,8 @@ export const projects = [
             'We used **Figma components, reusable patterns, and Auto Layout** to make the system scalable.',
             'I wouldn’t describe it as a completely formalized enterprise design system built from scratch. My contribution was specifically around **building and scaling reusable patterns across a large product**.',
           ],
+          figure: '/Gaia images/screens-collage.jpg',
+          figureAlt: 'Collage of Gaia screens across login, dashboard, campaign creation, campaign requests, candidate management, and messaging flows',
           listTitle: 'Pattern coverage',
           pills: [
             'Colors',
