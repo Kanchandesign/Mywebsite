@@ -259,8 +259,8 @@ function About() {
               <li className="connect-row">
                 <span className="connect-label">Email</span>
                 <span className="connect-line" aria-hidden="true" />
-                <a className="connect-value" href="mailto:kanchandecmeber2002@gmail.com">
-                  <span className="connect-text">kanchandecmeber2002@gmail.com</span>
+                <a className="connect-value" href="mailto:kanchandecember2002@gmail.com">
+                  <span className="connect-text">kanchandecember2002@gmail.com</span>
                   <svg className="connect-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M1 3.2 6 6.6 11 3.2M1.6 9.2h8.8A.8.8 0 0 0 11.2 8.4V3.6A.8.8 0 0 0 10.4 2.8H1.6A.8.8 0 0 0 .8 3.6v4.8a.8.8 0 0 0 .8.8Z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

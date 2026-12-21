@@ -49,7 +49,7 @@ function Sidebar({ setShowAbout, showAbout }) {
             >
               About Me
             </button>
-            <a href="mailto:kanchandecmeber2002@gmail.com" className="btn btn-primary">
+            <a href="mailto:kanchandecember2002@gmail.com" className="btn btn-primary">
               Email
             </a>
           </div>

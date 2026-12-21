@@ -6,7 +6,6 @@ export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'Process', href: '#process' },
   { label: 'About', href: '#about-me' },
-  { label: 'Blog', href: '#blog' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -40,10 +39,10 @@ export const featuredProjects = [
   {
     projectId: 2,
     title: 'Gaia',
-    category: 'AI-Powered Cooking Companion',
+    category: 'AI Hiring Campaign Platform',
     description:
-      'Helping people discover, plan, and cook personalized meals with AI-powered recipe recommendations and guided cooking experiences.',
-    tags: 'AI • Mobile App',
+      'A self-serve hiring platform that brings campaign creation, AI recommendations, targeting, budgeting, approvals, and analytics into one experience.',
+    tags: 'AI • SaaS • Enterprise',
     image: '/home/project-gaia.png',
     background: '#fffbf3',
   },
@@ -117,21 +116,4 @@ export const capabilities = [
   { label: 'Digital Solutions', icon: '/home/cap-7.svg' },
 ]
 
-export const blogPosts = [
-  {
-    title: 'Design choices that age well and the ones you will regret later.',
-    excerpt: 'Useful takeaways for product and web design work. From layout rhythm to final finishing touches.',
-    date: 'Feb 7, 2026',
-    category: 'Design',
-    image: '/home/blog-1.png',
-  },
-  {
-    title: 'Small design decisions that quietly change the entire experience.',
-    excerpt: 'A curated mix of patterns I return to often. Use them to improve clarity, consistency, and flow.',
-    date: 'Feb 7, 2026',
-    category: 'Illustration',
-    image: '/home/blog-2.png',
-  },
-]
-
-export const contactEmail = 'kanchandecmeber2002@gmail.com'
+export const contactEmail = 'kanchandecember2002@gmail.com'

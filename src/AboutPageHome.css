@@ -157,7 +157,7 @@
 
 /* Connect */
 .h-aboutpage__connect {
-  padding: 160px 0 220px;
+  padding: 160px 0 120px;
   background: #fff9fd;
 }
 
@@ -272,7 +272,7 @@
   }
 
   .h-aboutpage__connect {
-    padding: 96px 0 200px;
+    padding: 96px 0 80px;
   }
 
   .h-aboutpage__steps,

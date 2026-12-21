@@ -580,7 +580,7 @@ function CaseStudy({ project, caseStudy, onBack, variant }) {
             <>
               <section className="cs-cta cs-reveal">
                 <p className="cs-cta__label">Got an idea?</p>
-                <a className="cs-cta__btn" href="mailto:kanchandecmeber2002@gmail.com">
+                <a className="cs-cta__btn" href="mailto:kanchandecember2002@gmail.com">
                   <span className="cs-dice" data-text="Let's talk">
                     <span>Let&apos;s talk</span>
                   </span>
@@ -623,8 +623,8 @@ function CaseStudy({ project, caseStudy, onBack, variant }) {
                 </div>
                 <div>
                   <p className="cs-footer__heading">Contact</p>
-                  <a href="mailto:kanchandecmeber2002@gmail.com" className="cs-footer__link-anim">
-                    kanchandecmeber2002@gmail.com
+                  <a href="mailto:kanchandecember2002@gmail.com" className="cs-footer__link-anim">
+                    kanchandecember2002@gmail.com
                   </a>
                 </div>
                 <p className="cs-footer__copy">

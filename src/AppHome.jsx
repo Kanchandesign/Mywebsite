@@ -8,7 +8,6 @@ import Work from './components-home/Work'
 import Quote from './components-home/Quote'
 import Process from './components-home/Process'
 import About from './components-home/About'
-import Blog from './components-home/Blog'
 import Footer from './components-home/Footer'
 import AboutPage from './components-home/AboutPage'
 import { Button } from './components-home/ui'
@@ -79,10 +78,9 @@ function AppHome() {
           <Quote />
           <Process />
           <About />
-          <Blog />
         </main>
       )}
-      <Footer />
+      {page !== 'about' && <Footer />}
     </div>
   )
 }

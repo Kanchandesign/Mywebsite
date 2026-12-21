@@ -18,6 +18,10 @@ const PALETTE = {
   hair: ['#5d4a52', '#3a2c33', '#231a20'],
   trunk: ['#c49088', '#a87470', '#875a59'],
   sky: ['#d6ecf8', '#b5d8ee', '#a3b9e6'],
+  butter: ['#ffeab0', '#f9cf78', '#e0a552'],
+  peach: ['#ffd9c2', '#f8b596', '#e08d74'],
+  stone: ['#b9aede', '#8d80c0', '#665a9c'],
+  plum: ['#7b6bb8', '#574a94', '#3b3170'],
   violet: ['#d9cdfa', '#c1b4f0', '#a493dc'],
 }
 export const g = (name) => `url(#il-${name})`
@@ -54,6 +58,11 @@ export function IllustrationDefs() {
         <radialGradient id="il-shadow">
           <stop offset="0" stopColor="#b06a92" stopOpacity="0.38" />
           <stop offset="1" stopColor="#b06a92" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="il-ember">
+          <stop offset="0" stopColor="#ffd98a" stopOpacity="0.75" />
+          <stop offset="0.5" stopColor="#ff9f6b" stopOpacity="0.25" />
+          <stop offset="1" stopColor="#ff9f6b" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="il-bubble" cx="0.35" cy="0.3" r="0.75">
           <stop offset="0" stopColor="#fff" stopOpacity="0.75" />

@@ -3,7 +3,7 @@ function ContactV2() {
     <section className="v2-contact" id="contact">
       <h2 className="v2-contact__title">
         Let's build something.<br />
-        <a href="mailto:kanchandecmeber2002@gmail.com">kanchandecmeber2002@gmail.com</a>
+        <a href="mailto:kanchandecember2002@gmail.com">kanchandecember2002@gmail.com</a>
       </h2>
       <div className="v2-contact__socials">
         <a href="/resume.pdf?v=20260907" target="_blank" rel="noopener noreferrer" aria-label="Resume">
