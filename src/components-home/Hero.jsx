@@ -1,3 +1,6 @@
+import HeroIllustration from './illustrations/HeroIllustration'
+import { IllustrationDefs } from './illustrations/parts'
+
 function Hero() {
   return (
     <section className="h-hero" id="top">
@@ -26,7 +29,8 @@ function Hero() {
       </div>
 
       <div className="h-hero__art">
-        <img src="/home/hero-illustration.png" alt="3D illustration of a designer sketching interface ideas in a pastel garden" />
+        <IllustrationDefs />
+        <HeroIllustration />
       </div>
     </section>
   )

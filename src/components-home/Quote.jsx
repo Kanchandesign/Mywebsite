@@ -1,3 +1,5 @@
+import QuoteIllustration from './illustrations/QuoteIllustration'
+
 function Quote() {
   return (
     <section className="h-quote" aria-label="Design philosophy">
@@ -9,11 +11,7 @@ function Quote() {
         <img className="h-quote__deco" src="/home/quote-decoration.svg" alt="" aria-hidden="true" />
       </div>
       <div className="h-quote__art">
-        <img
-          src="/home/quote-illustration.png"
-          alt="3D illustration of a designer sketching on a tablet beside a flowing pastel river"
-          loading="lazy"
-        />
+        <QuoteIllustration />
       </div>
     </section>
   )
