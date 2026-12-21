@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import '../components/ProjectDetail.css'
 import '../story/Story.css'
 import './CasePage.css'
@@ -7,20 +7,14 @@ import { contactEmail, featuredProjects, socialLinks } from '../components-home/
 import Designer from '../components-home/illustrations/Designer'
 import { IllustrationDefs } from '../components-home/illustrations/parts'
 import { Balloon, MissionIsland } from '../story/art'
-import { each, gsap, ScrollTrigger, useMotionPreference } from '../story/motion'
+import { each, gsap, useMotionPreference } from '../story/motion'
 import { missionThemes } from '../story/storyData'
 import { StoryLink } from '../story/ui'
 import { caseData, caseOrder } from './caseData'
+import { animateOpening, animateReading, animateTrail, BigTitle, LitText, scrub, Scribble, TrailRail, usePageMotion, usePageTitle } from './kit'
 
 const nameOf = (id) => featuredProjects.find((p) => p.projectId === id)
 const external = { target: '_blank', rel: 'noopener noreferrer' }
-
-/** A hand-drawn rule that draws itself in. */
-const Scribble = () => (
-  <svg className="cp-scribble" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M6 24C180 6 360 34 560 18C760 4 940 32 1194 14" />
-  </svg>
-)
 
 function Gallery({ images }) {
   const track = useRef(null)
@@ -68,26 +62,13 @@ function Gallery({ images }) {
   )
 }
 
-function animate(el) {
-  const q = gsap.utils.selector(el)
-  const tl = gsap.timeline()
-  tl.from(q('.cp-title .cp-letter'), { yPercent: 115, rotate: () => gsap.utils.random(-12, 12), duration: 0.75, stagger: 0.035, ease: 'back.out(1.6)' }, 0.1)
-    .fromTo(q('.cp-scribble'), { clipPath: 'inset(-50% 100% -50% -2%)' }, { clipPath: 'inset(-50% -2% -50% -2%)', duration: 0.9, ease: 'power2.inOut' }, 0.45)
-    .from(q('.cp-island'), { y: 90, autoAlpha: 0, duration: 0.9, ease: 'power3.out' }, 0.35)
-
-  const scrub = (trigger, start, end) => ({ trigger, start, end, scrub: true })
-  gsap.to(q('.cp-island svg'), { yPercent: -16, ease: 'none', scrollTrigger: scrub(q('.cp-head'), 'top top', 'bottom top') })
+function animate(q) {
+  animateOpening(q)
   gsap.fromTo(q('.cp-hero__frame'), { clipPath: 'inset(8% 9% 0% 9% round 46px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: scrub(q('.cp-hero'), 'top 92%', 'top 18%') })
   gsap.fromTo(q('.cp-hero img'), { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: scrub(q('.cp-hero'), 'top bottom', 'bottom top') })
 
-  // The problem lights up as you read it
-  const problem = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scrub(q('.cp-problem__text'), 'top 82%', 'bottom 52%') })
-  problem.fromTo(q('.cp-problem__text span'), { opacity: 0.18 }, { opacity: 1, duration: 0.3, stagger: 0.06 })
-
-  // The pencil draws the trail and each stop wakes up as it passes
-  gsap.fromTo(q('.cp-trail__line'), { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: scrub(q('.cp-trail'), 'top 62%', 'bottom 62%') })
-  gsap.fromTo(q('.cp-trail__pencil'), { top: '0%' }, { top: '100%', ease: 'none', scrollTrigger: scrub(q('.cp-trail'), 'top 62%', 'bottom 62%') })
-  q('.cp-move').forEach((move) => ScrollTrigger.create({ trigger: move, start: 'top 62%', toggleClass: { targets: move, className: 'is-reached' }, end: 'max' }))
+  animateReading(q)
+  animateTrail(q)
 
   const pills = q('.cp-pills li')
   if (pills.length) {
@@ -113,20 +94,8 @@ function CasePage({ project, onBack }) {
   let step = 0
   const num = () => String((step += 1)).padStart(2, '0')
 
-  useLayoutEffect(() => {
-    if (!live) return undefined
-    const ctx = gsap.context(() => animate(root.current), root)
-    document.fonts?.ready.then(() => ScrollTrigger.refresh())
-    return () => ctx.revert()
-  }, [live])
-
-  useEffect(() => {
-    const before = document.title
-    document.title = `${card.title} case study | Kanchan Singh`
-    return () => {
-      document.title = before
-    }
-  }, [card.title])
+  usePageMotion(root, live, animate)
+  usePageTitle(`${card.title} case study`)
 
   return (
     <div ref={root} className="cp" style={{ '--accent': data.accent, '--pop': data.pop, '--paper': data.paper }}>
@@ -154,17 +123,7 @@ function CasePage({ project, onBack }) {
           </div>
 
           <div className="cp-headline">
-            <h1 className="cp-title" aria-label={card.title}>
-              {card.title.split(' ').map((word) => (
-                <span key={word} className="cp-word" aria-hidden="true">
-                  {Array.from(word).map((c, i) => (
-                    <span key={i} className="cp-letter">
-                      {c}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </h1>
+            <BigTitle text={card.title} />
             <div className="cp-island">
               <MissionIsland prop={missionThemes[project.id].prop}>
                 <g transform="translate(-20 28) scale(0.65)">
@@ -206,13 +165,7 @@ function CasePage({ project, onBack }) {
           <h2 id="cp-problem" className="cp-tag">
             <b>{num()}</b> The problem
           </h2>
-          <p className="cp-problem__text" aria-label={data.problem}>
-            {data.problem.split(' ').map((w, i) => (
-              <span key={i} aria-hidden="true">
-                {w}{' '}
-              </span>
-            ))}
-          </p>
+          <LitText text={data.problem} />
         </section>
 
         <section className="cp-solve" aria-labelledby="cp-solve">
@@ -227,15 +180,7 @@ function CasePage({ project, onBack }) {
               <p className="cp-text">{data.solution}</p>
             </div>
             <ol className="cp-trail">
-              <li className="cp-trail__rail" aria-hidden="true">
-                <span className="cp-trail__line" />
-                <svg className="cp-trail__pencil" viewBox="0 0 40 120">
-                  <path d="M8 0H32V84H8Z" fill="#f9cf78" />
-                  <path d="M8 84H32L20 118Z" fill="#fff3df" />
-                  <path d="M15.5 105H24.5L20 118Z" fill="#2d2148" />
-                  <path d="M8 0H32V14H8Z" fill="#f2b4d2" />
-                </svg>
-              </li>
+              <TrailRail />
               {data.moves.map((m, i) => (
                 <li key={m.title} className="cp-move">
                   <span className="cp-move__stop">{i + 1}</span>

@@ -1,12 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './AppHome.css'
-import './AboutPageHome.css'
-import Nav from './components-home/Nav'
-import AboutPage from './components-home/AboutPage'
 import { projects } from './data/projects'
 
 const Story = lazy(() => import('./story/Story'))
 const CasePage = lazy(() => import('./case/CasePage'))
+const AboutStory = lazy(() => import('./about/AboutStory'))
 
 // The homepage is the animated story; case studies and the About page are regular pages.
 // #case-<projectId> is a case study, #about-me the About page, any other hash a story chapter.
@@ -69,10 +67,15 @@ function AppStory() {
   }
 
   return (
-    <div className="home" onClick={onNav}>
-      <Nav />
-      <AboutPage />
-    </div>
+    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff5f9' }} />}>
+      <div onClick={onNav}>
+        <AboutStory
+          onBack={() => {
+            window.location.hash = 'top'
+          }}
+        />
+      </div>
+    </Suspense>
   )
 }
 
