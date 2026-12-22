@@ -9,15 +9,15 @@
   /* ---------- The handoff map, the deadlines and the status tags ---------- */
 
   .map { display: grid; grid-template-columns: 112px repeat(5, minmax(128px, 1fr)); gap: 12px; min-width: 830px; font-size: 16px; line-height: 1.4; }
-  .map > b { align-self: center; color: var(--accent); font: 400 20px/1.2 var(--display); }
+  .map > b { align-self: center; color: var(--accent); font: 600 20px/1.15 var(--head); letter-spacing: -0.01em; }
   .map span { padding: 14px 16px 16px; border-radius: 20px 14px 22px 12px / 14px 22px 12px 20px; background: #fff; }
-  .map i { display: block; color: var(--accent); font: 400 20px/1.3 var(--display); }
+  .map i { display: block; color: var(--accent); font: 600 20px/1.3 var(--body); }
   .map .back { background: #ffd9a0; }
 
   .chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 34px; }
   .chain li { padding: 24px 24px 26px; border-radius: var(--round); background: #fff; font-size: 17px; line-height: 1.5; }
   .chain li:first-child { background: var(--accent); color: #fff; }
-  .chain b { display: block; margin-bottom: 8px; color: var(--accent); font: 400 24px/1.2 var(--display); }
+  .chain b { display: block; margin-bottom: 8px; color: var(--accent); font: 600 24px/1.15 var(--head); letter-spacing: -0.01em; }
   .chain li:first-child b { color: var(--pop); }
 
   .tags { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -27,7 +27,7 @@
   /* ---------- One tracker, read as each role ---------- */
 
   .roles { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 18px; }
-  .roles button { min-height: 48px; padding: 10px 20px 13px; border: 0; border-radius: 22px 15px 24px 14px / 15px 24px 14px 22px; background: #fff; color: var(--ink); font: 400 20px/1.1 var(--display); cursor: pointer; transition: background 0.18s ease; }
+  .roles button { min-height: 48px; padding: 10px 20px 13px; border: 0; border-radius: 22px 15px 24px 14px / 15px 24px 14px 22px; background: #fff; color: var(--ink); font: 600 20px/1.1 var(--head); letter-spacing: -0.01em; cursor: pointer; transition: background 0.18s ease; }
   .roles button:hover { background: #ffe9bd; }
   .roles button[aria-pressed='true'] { background: var(--butter); box-shadow: 0 4px 0 #d99a4e; }
   .track { padding: clamp(24px, 3vw, 40px); border-radius: 34px 22px 36px 20px / 22px 36px 20px 34px; background: var(--pop); }
@@ -39,7 +39,7 @@
   .st .done::before { background: var(--go); }
   .st .done::after { border-color: var(--go); background: var(--go); }
   .st .now::after { border-color: var(--go); }
-  .st b { display: block; margin-bottom: 4px; font: 400 20px/1.15 var(--display); }
+  .st b { display: block; margin-bottom: 4px; font: 600 20px/1.15 var(--head); letter-spacing: -0.01em; }
   .st :is(.late, .ok) { display: block; margin-top: 4px; font-weight: 600; }
   .st .late { color: #a81926; }
   .track .q { margin-top: 26px; padding-top: 20px; border-top: 2px solid var(--line); }

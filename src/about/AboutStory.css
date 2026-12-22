@@ -7,7 +7,7 @@
 .ab-walker { position: absolute; left: 41%; bottom: 41.5%; width: 19%; }
 
 .ab .cp-headline { position: relative; display: flex; align-items: flex-end; min-height: clamp(300px, 34vw, 540px); margin-top: 10px; padding-bottom: clamp(30px, 4vw, 60px); }
-.ab .cp-title { position: relative; z-index: 1; font-size: clamp(74px, 14.2vw, 200px); line-height: 0.82; }
+.ab .cp-title { position: relative; z-index: 1; font: 700 clamp(74px, 14.2vw, 200px) / 1.15 var(--head); letter-spacing: -0.01em; }
 .ab .cp-word { display: table; }
 .ab .cp-island { right: -1%; bottom: -8%; width: clamp(230px, 39vw, 620px); }
 .ab .cp-scribble { position: absolute; left: 0; bottom: 0; margin: 0; }
@@ -26,7 +26,7 @@
 .ab-photo:hover { position: relative; z-index: 2; }
 .ab-photo:hover figure { transform: scale(1.07); }
 .ab-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 13px; }
-.ab-photo figcaption { min-height: 2.4em; margin-top: 14px; padding-inline: 4px; font: 400 clamp(16px, 1.35vw, 20px) / 1.2 var(--display); text-wrap: balance; }
+.ab-photo figcaption { min-height: 2.4em; margin-top: 14px; padding-inline: 4px; font: 600 clamp(16px, 1.35vw, 20px) / 1.15 var(--head); letter-spacing: -0.01em; text-wrap: balance; }
 
 /* ---------- The road: a place on one side, the words on the other ---------- */
 
@@ -48,13 +48,13 @@
 .ab-facts li { padding: clamp(24px, 2.6vw, 40px); border-radius: 44px 28px 48px 26px / 28px 48px 26px 44px; background: var(--pop); }
 .ab-facts li:nth-child(2) { background: #cdf3e4; }
 .ab-facts li:nth-child(3) { background: #e0d8ff; }
-.ab-facts strong { display: block; font: 400 clamp(70px, 9vw, 150px) / 0.9 var(--display); letter-spacing: -0.02em; }
+.ab-facts strong { display: block; font: 700 clamp(70px, 9vw, 150px) / 0.9 var(--head); letter-spacing: -0.01em; }
 .ab-facts span { display: block; max-width: 13em; margin-top: 14px; font-size: 18px; line-height: 1.4; }
 .ab-today__copy { display: grid; grid-template-columns: 1fr 1fr; gap: 34px clamp(40px, 6vw, 100px); margin-top: clamp(44px, 5vw, 80px); }
 
 @media (max-width: 860px) {
   .ab .cp-headline { flex-direction: column-reverse; align-items: flex-start; min-height: 0; }
-  .ab .cp-island { position: relative; right: auto; bottom: auto; align-self: center; width: min(74vw, 400px); margin-bottom: -34px; }
+  .ab .cp-island { position: relative; right: auto; bottom: auto; align-self: center; width: min(74vw, 400px); margin-bottom: -14px; }
   .ab .cp-title { font-size: clamp(64px, 20vw, 150px); }
   .ab-photos { justify-content: flex-start; gap: 14px; width: 100%; padding: 20px var(--edge) 50px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .ab-photos::-webkit-scrollbar { display: none; }

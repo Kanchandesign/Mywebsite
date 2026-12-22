@@ -33,9 +33,9 @@ export function Crumbs({ id }) {
 }
 
 /** The main screen, or a row of phone screens, with the project's island in front of it. */
-export function TopPicture({ id, image }) {
+export function TopPicture({ id, image, clear }) {
   return (
-    <div className="cp-top__picture">
+    <div className={`cp-top__picture${clear ? ' is-clear' : ''}`}>
       {Array.isArray(image) ? (
         <div className="cp-phones">
           {image.map((i) => (

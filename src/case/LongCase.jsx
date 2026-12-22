@@ -125,7 +125,7 @@ export default function LongCase({ id, sections, headline, lead, brief, picture,
                   ))}
                 </dl>
               </div>
-              <TopPicture id={id} image={picture} />
+              <TopPicture id={id} image={picture} clear={!Array.isArray(picture)} />
             </div>
             <Scribble />
           </div>

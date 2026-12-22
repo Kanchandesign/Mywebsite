@@ -151,7 +151,7 @@ function CasePage({ id }) {
                 ))}
               </dl>
             </div>
-            <TopPicture id={project.id} image={data.lead} />
+            <TopPicture id={project.id} image={data.lead} clear={!data.experiment} />
           </div>
           <Scribble />
 
