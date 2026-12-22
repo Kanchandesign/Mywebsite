@@ -2,20 +2,23 @@ import { useRef } from 'react'
 import '../story/Story.css'
 import '../case/CasePage.css'
 import './AboutStory.css'
-import { animateOpening, animateReading, animateTrail, BigTitle, LitText, scrub, Scribble, TrailRail, usePageMotion, usePageTitle } from '../case/kit'
+import { animateOpening, animateReading, animateTrail, BigTitle, LitText, scrub, Scribble, TrailRail, usePageMotion } from '../case/kit'
 import { connect, detours, highlights, photos, Rich, today } from '../components-home/aboutData'
 import { BlockTree, Cloud, IllustrationDefs } from '../components-home/illustrations/parts'
-import { CityPlace, MindPlace, MissionIsland, SparkPlace, StormPlace } from '../story/art'
+import { CityPlace, MindPlace, MissionIsland, SparkPlace, StallPlace, StormPlace } from '../story/art'
 import { createWalker, each, gsap, useMotionPreference } from '../story/motion'
-import { StoryLink } from '../story/ui'
+import SiteNav from '../story/SiteNav'
+import { MotionSwitch, StoryLink } from '../story/ui'
 import Walker from '../story/Walker'
 
-// The four places of the homepage's detours road, each seen through its own window (x = left edge in the road's units)
+// The four places of the homepage's detours road and the stall that follows them, each seen through its own window
+// (x = left edge in the road's units)
 const scenes = [
   { name: 'storm', x: 1510, ground: '#6f679f', Place: StormPlace },
   { name: 'lamp', x: 2760, ground: '#a0628a', Place: SparkPlace },
   { name: 'city', x: 4015, ground: '#f3d3a6', Place: CityPlace },
   { name: 'mind', x: 5270, ground: '#a5dcc2', Place: MindPlace },
+  { name: 'stall', x: 6500, ground: '#f0c9a0', Place: StallPlace },
 ]
 
 function Scene({ name, x, ground, Place }) {
@@ -64,6 +67,10 @@ function animate(q) {
     tl.fromTo(s('.st-mindlid'), { rotate: 0, svgOrigin: '5900 458' }, { rotate: 62, svgOrigin: '5900 458', duration: 0.9, ease: 'power2.inOut' }, 0.2)
     each(tl, s('.st-mindflower'), { scale: 0 }, { scale: 1, duration: 0.6, ease: 'back.out(1.8)' }, 0.6, 0.1)
   })
+  arrive('stall', (tl, s) => {
+    tl.fromTo(s('.st-awning'), { scaleY: 0, svgOrigin: '6960 366' }, { scaleY: 1, svgOrigin: '6960 366', duration: 0.6, ease: 'back.out(1.6)' }, 0.1)
+    each(tl, s('.st-stallflower'), { scale: 0, transformOrigin: '50% 100%' }, { scale: 1, duration: 0.6, ease: 'back.out(1.8)' }, 0.4, 0.08)
+  })
 
   const facts = gsap.timeline({ scrollTrigger: { trigger: q('.ab-facts')[0], start: 'top 82%' } })
   each(facts, q('.ab-facts li'), { y: 60, autoAlpha: 0, rotate: -6 }, { y: 0, autoAlpha: 1, rotate: 0, duration: 0.6, ease: 'back.out(1.7)' }, 0, 0.12)
@@ -71,32 +78,24 @@ function animate(q) {
   return () => walker.destroy()
 }
 
-function AboutStory({ onBack }) {
+function AboutStory() {
   const root = useRef(null)
-  const [live] = useMotionPreference()
+  const [live, setLive] = useMotionPreference()
   usePageMotion(root, live, animate)
-  usePageTitle('About me')
 
   return (
     <div ref={root} className={`cp ab${live ? '' : ' ab--still'}`}>
       <IllustrationDefs />
 
-      <header className="cp-bar">
-        <a className="cp-logo" href="#top">
-          Kanchan
-        </a>
-        <button type="button" className="cp-back" onClick={onBack}>
-          ← <span>Back to the </span>story
-        </button>
-      </header>
+      <SiteNav current="About" />
 
       <main>
         <div className="cp-head cp-wrap">
           <div className="cp-crumbs">
             <p>The person behind the pencil</p>
             <nav aria-label="Elsewhere on this site">
-              <a href="#work">See my work</a>
-              <a href="#process">How I work</a>
+              <a href="/#work">See my work</a>
+              <a href="/#process">How I work</a>
             </nav>
           </div>
 
@@ -121,8 +120,8 @@ function AboutStory({ onBack }) {
           </div>
 
           <p className="cp-summary ab-hello">
-            Hi, I’m Kanchan! I’m a UX designer specializing in <strong>complex products, AI tools, and technical systems</strong>. I work in the gap between infrastructure and
-            the people who have to use it. <strong>Impact, clarity, and problem-solving</strong> are why I became a designer in the first place.
+            Hi, I’m Kanchan. I design <strong>AI tools, SaaS and enterprise products</strong>: software with a lot going on underneath. My job is to make sure the people using it
+            don’t have to carry that weight.
           </p>
         </div>
 
@@ -139,9 +138,9 @@ function AboutStory({ onBack }) {
 
         <section className="cp-problem cp-wrap" aria-labelledby="ab-journey">
           <h2 id="ab-journey" className="cp-tag">
-            <b>01</b> My journey
+            <b>01</b> How I got here
           </h2>
-          <LitText text="My journey into product design has been anything but linear. It started in the most unexpected way — with a few detours before design." />
+          <LitText text="I didn’t take the straight road into product design. Each detour changed the questions I ask." />
         </section>
 
         <section className="cp-solve" aria-label="The detours">
@@ -169,7 +168,7 @@ function AboutStory({ onBack }) {
             <b>02</b> Right now
           </p>
           <h2 id="ab-today" className="cp-h2">
-            Where I am today…
+            What I’ve worked on, and what’s next
           </h2>
           <ul className="ab-facts">
             {highlights.map((h) => (
@@ -194,10 +193,10 @@ function AboutStory({ onBack }) {
               <h2 id="ab-connect" className="cp-h2">
                 Let’s connect!
               </h2>
-              <p className="cp-text">I am available for freelance. If you read this far — yay let’s be friends!</p>
+              <p className="cp-text">I’m looking for my next full-time product design role. If your product is complicated, even better.</p>
               <p className="st-actions">
-                <StoryLink href={connect[0].href}>Say hello</StoryLink>
-                <StoryLink href="/resume.pdf?v=20260907" newTab quiet>
+                <StoryLink href={connect[0].href}>Email me</StoryLink>
+                <StoryLink href="/resume.pdf?v=20261222" newTab quiet>
                   View resume
                 </StoryLink>
               </p>
@@ -213,6 +212,10 @@ function AboutStory({ onBack }) {
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="cp-wrap cp-end__row">
+            <p>© {new Date().getFullYear()} Kanchan Singh. All rights reserved.</p>
+            <MotionSwitch live={live} setLive={setLive} />
           </div>
         </section>
       </main>

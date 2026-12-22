@@ -124,7 +124,7 @@ const art = (
 
 function Detours({ live }) {
   return (
-    <Chapter id="about" title="The detours: how I got here" live={live} content={CONTENT} reveal="iris" revealAt="52% 82%" build={build} art={art}>
+    <Chapter id="about" title="My story" live={live} content={CONTENT} reveal="iris" revealAt="52% 82%" build={build} art={art}>
       {detours.map((d, i) => (
         <div key={d.when} className={`st-beat st-beat--side st-beat--${d.tone}`}>
           <p className="st-year">{d.when}</p>
@@ -132,7 +132,7 @@ function Detours({ live }) {
           <p className="st-text">{d.body}</p>
           {i === detours.length - 1 ? (
             <p className="st-actions">
-              <StoryLink href="#about-me">Read the full story</StoryLink>
+              <StoryLink href="/about">Read the full story</StoryLink>
             </p>
           ) : null}
         </div>

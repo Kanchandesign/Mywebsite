@@ -1,6 +1,7 @@
 // Pieces shared by the case study pages and the About page. Styles are in CasePage.css.
-import { useEffect, useLayoutEffect } from 'react'
+import { Fragment, useLayoutEffect } from 'react'
 import { gsap, ScrollTrigger } from '../story/motion'
+import { hasNavigated } from '../navigation'
 
 /** A hand-drawn rule that draws itself in. */
 export const Scribble = () => (
@@ -14,13 +15,15 @@ export function BigTitle({ text }) {
   return (
     <h1 className="cp-title" aria-label={text}>
       {text.split(' ').map((word) => (
-        <span key={word} className="cp-word" aria-hidden="true">
-          {Array.from(word).map((c, i) => (
-            <span key={i} className="cp-letter">
-              {c}
-            </span>
-          ))}
-        </span>
+        <Fragment key={word}>
+          <span className="cp-word" aria-hidden="true">
+            {Array.from(word).map((c, i) => (
+              <span key={i} className="cp-letter">
+                {c}
+              </span>
+            ))}
+          </span>{' '}
+        </Fragment>
       ))}
     </h1>
   )
@@ -29,9 +32,9 @@ export function BigTitle({ text }) {
 /** A big statement whose words light up as you scroll. */
 export function LitText({ text }) {
   return (
-    <p className="cp-problem__text" aria-label={text}>
+    <p className="cp-problem__text">
       {text.split(' ').map((w, i) => (
-        <span key={i} aria-hidden="true">
+        <span key={i}>
           {w}{' '}
         </span>
       ))}
@@ -57,12 +60,13 @@ export function TrailRail() {
 export const scrub = (trigger, start, end) => ({ trigger, start, end, scrub: true })
 
 export function animateOpening(q) {
+  gsap.to(q('.cp-island > *'), { yPercent: -10, ease: 'none', scrollTrigger: scrub(q('.cp-head'), 'top top', 'bottom top') })
+  // A page that arrived as finished HTML is already being read: don't hide its title to replay it
+  if (!hasNavigated()) return
   const tl = gsap.timeline()
   tl.from(q('.cp-title .cp-letter'), { yPercent: 115, rotate: () => gsap.utils.random(-12, 12), duration: 0.75, stagger: 0.035, ease: 'back.out(1.6)' }, 0.1)
     .fromTo(q('.cp-scribble'), { clipPath: 'inset(-50% 100% -50% -2%)' }, { clipPath: 'inset(-50% -2% -50% -2%)', duration: 0.9, ease: 'power2.inOut' }, 0.45)
     .from(q('.cp-island'), { y: 90, autoAlpha: 0, duration: 0.9, ease: 'power3.out' }, 0.35)
-
-  gsap.to(q('.cp-island > *'), { yPercent: -16, ease: 'none', scrollTrigger: scrub(q('.cp-head'), 'top top', 'bottom top') })
 }
 
 export function animateReading(q) {
@@ -85,14 +89,4 @@ export function usePageMotion(root, live, animate) {
     document.fonts?.ready.then(() => ScrollTrigger.refresh())
     return () => ctx.revert()
   }, [root, live, animate])
-}
-
-export function usePageTitle(title) {
-  useEffect(() => {
-    const before = document.title
-    document.title = `${title} | Kanchan Singh`
-    return () => {
-      document.title = before
-    }
-  }, [title])
 }

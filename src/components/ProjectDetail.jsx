@@ -2,30 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import './ProjectDetail.css'
 import ComingSoon from './ComingSoon'
 
-function shouldBustPublicAssetCache() {
-  const isViteDev = Boolean(import.meta.env?.DEV)
-  const host = typeof window !== 'undefined' ? window.location.hostname : ''
-  const isLocalHost =
-    host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1'
-  return isViteDev || isLocalHost
-}
-
 function encodeImagePath(raw) {
-  if (!raw) return ''
-  if (typeof raw !== 'string') return raw
-  const safePath = raw.replaceAll('#', '%23')
-
-  let finalPath = safePath
-  if (shouldBustPublicAssetCache() && safePath.startsWith('/')) {
-    const cacheBuster = `v=${Date.now()}`
-    finalPath += safePath.includes('?') ? `&${cacheBuster}` : `?${cacheBuster}`
-  }
-
-  try {
-    return new URL(finalPath, window.location.origin).toString()
-  } catch {
-    return encodeURI(finalPath)
-  }
+  if (!raw || typeof raw !== 'string') return raw || ''
+  return encodeURI(decodeURI(raw)).replaceAll('#', '%23')
 }
 
 function normalizeImages(value) {
@@ -72,6 +51,37 @@ function Prose({ text, className = 'cs-prose' }) {
 }
 
 /** Everything inside a case-study section except its heading. Also used by case/CasePage.jsx. */
+const DECISION_ROWS = [
+  ['problem', 'The problem'],
+  ['learned', 'What I saw'],
+  ['options', 'The options'],
+  ['chose', 'The decision'],
+  ['why', 'Why'],
+  ['value', 'What it aims for'],
+]
+
+/** One design decision with the reasoning behind it. */
+function Decision({ decision, index }) {
+  return (
+    <li className="cs-decision">
+      <h4>
+        {index + 1}. {decision.title}
+      </h4>
+      <dl>
+        {DECISION_ROWS.filter(([key]) => decision[key]).map(([key, label]) => (
+          <div key={key} className={`cs-decision__row cs-decision__row--${key}`}>
+            <dt>{label}</dt>
+            <dd>
+              <Inline text={decision[key]} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {decision.image && <img src={encodeImagePath(decision.image)} alt={decision.imageAlt || ''} loading="lazy" />}
+    </li>
+  )
+}
+
 export function NarrativeBody({ section }) {
   const listClass = (section.list || []).length > 6 ? 'cs-list cs-list--columns' : 'cs-list'
 
@@ -111,6 +121,13 @@ export function NarrativeBody({ section }) {
             loading="lazy"
           />
         </div>
+      )}
+      {section.decisions?.length > 0 && (
+        <ol className="cs-decisions">
+          {section.decisions.map((decision, i) => (
+            <Decision key={decision.title} decision={decision} index={i} />
+          ))}
+        </ol>
       )}
       {section.stats?.length > 0 && (
         <div
@@ -179,7 +196,9 @@ export function NarrativeBody({ section }) {
               {section.table.rows.map((row) => (
                 <tr key={row[0]}>
                   {row.map((cell, i) => (
-                    <td key={`${row[0]}-${i}`}>{cell}</td>
+                    <td key={`${row[0]}-${i}`} data-label={section.table.headers[i]}>
+                      {cell}
+                    </td>
                   ))}
                 </tr>
               ))}
@@ -601,14 +620,6 @@ function CaseStudy({ project, caseStudy, onBack, variant }) {
                 </div>
                 <div>
                   <p className="cs-footer__heading">Socials</p>
-                  <a
-                    href="https://www.behance.net/kanchansingh11"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cs-footer__link-anim"
-                  >
-                    Behance
-                  </a>
                   <a
                     href="https://dribbble.com/KanchanS19"
                     target="_blank"

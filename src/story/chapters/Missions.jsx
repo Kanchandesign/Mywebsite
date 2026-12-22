@@ -3,6 +3,7 @@ import { beat, gsap } from '../motion'
 import { Balloon, MissionIsland, World } from '../art'
 import { Cloud } from '../../components-home/illustrations/parts'
 import { featuredProjects } from '../../components-home/homeData'
+import { casePaths } from '../../routes'
 import { missionThemes } from '../storyData'
 import { StoryLink } from '../ui'
 
@@ -45,7 +46,7 @@ function build({ tl, el, vw, vh, portrait }) {
   // (two by two on narrow screens, where a row of four would be tiny)
   const spot = (i) =>
     portrait()
-      ? [isles[3].offsetLeft + (i % 2) * isles[i].offsetWidth * 1.08, isles[3].offsetTop + Math.floor(i / 2) * isles[i].offsetHeight * 1.12]
+      ? [isles[3].offsetLeft + (i % 2) * isles[0].offsetWidth * 1.08, isles[3].offsetTop + Math.floor(i / 2) * isles[0].offsetHeight * 1.12]
       : [isles[i].offsetLeft, isles[i].offsetTop]
   const fit = () => {
     const xs = isles.map((n, i) => [spot(i)[0], spot(i)[0] + n.offsetWidth])
@@ -75,13 +76,13 @@ function Missions({ live, onOpenProject }) {
       </World>
       <div className="st-sea">
         {featuredProjects.map((p, i) => (
-          <div key={p.projectId} className="st-isle" style={{ '--x': SPOTS[i][0], '--y': SPOTS[i][1] }}>
+          <div key={p.projectId} className={`st-isle${p.experiment ? ' st-isle--small' : ''}`} style={{ '--x': SPOTS[i][0], '--y': SPOTS[i][1] }}>
             <div className="st-isle__float" style={{ animationDelay: `${i * -2}s` }}>
               <div className="st-flagbox" aria-hidden="true">
                 <svg className="st-flag" viewBox="0 0 120 200">
                   <path d="M20 200V10" stroke="#a87470" strokeWidth="9" strokeLinecap="round" />
                   <path d="M24 14C56-2 78 34 114 16V80C78 98 56 62 24 78Z" fill={missionThemes[p.projectId].iris} />
-                  <text x="66" y="62" fontSize="42" textAnchor="middle" fill="#fff" className="st-svgtype">{i + 1}</text>
+                  <text x="66" y="62" fontSize="42" textAnchor="middle" fill="#fff" className="st-svgtype">{p.experiment ? '★' : i + 1}</text>
                 </svg>
               </div>
               <MissionIsland prop={missionThemes[p.projectId].prop} />
@@ -113,29 +114,24 @@ function Missions({ live, onOpenProject }) {
   )
 
   return (
-    <Chapter id="work" title="The missions: featured case studies" live={live} content={CONTENT} reveal="clouds" build={build} art={art}>
+    <Chapter id="work" title="Work" live={live} content={CONTENT} reveal="clouds" build={build} art={art}>
       {featuredProjects.map((p, i) => (
-        <article key={p.projectId} className="st-beat st-beat--side st-mission">
-          <p className="st-year">
-            Mission {i + 1} of {featuredProjects.length}
-          </p>
-          <h2 className="st-title">{p.title}</h2>
+        <article key={p.projectId} className={`st-beat st-beat--side st-mission${p.experiment ? ' st-mission--small' : ''}`}>
+          <p className="st-year">{p.experiment ? 'Experiments' : `Case study ${i + 1} of ${featuredProjects.filter((f) => !f.experiment).length}`}</p>
+          <h2 className={`st-title${p.experiment ? ' st-title--sm' : ''}`}>{p.title}</h2>
           <p className="st-mission__kind">{p.category}</p>
           <p className="st-text">{p.description}</p>
           <img className="st-mission__still" src={p.image} alt={`${p.title} product screens`} width="600" height="440" loading="lazy" />
           <p className="st-mission__tags">{p.tags}</p>
           <p className="st-actions">
-            <StoryLink href={`#case-${p.projectId}`} onClick={(e) => onOpenProject(p.projectId, e, missionThemes[p.projectId].iris)}>
-              Enter this mission
+            <StoryLink href={casePaths[p.projectId]} onClick={(e) => onOpenProject(p.projectId, e, missionThemes[p.projectId].iris)}>
+              {p.experiment ? 'View the concept' : 'View case study'}
             </StoryLink>
           </p>
         </article>
       ))}
       <div className="st-beat st-beat--top st-missions-end">
-        <h2 className="st-title">Ready to see more?</h2>
-        <p className="st-actions">
-          <StoryLink href="https://www.behance.net/kanchansingh11">See all works on Behance</StoryLink>
-        </p>
+        <h2 className="st-title">One habit across all of them: make the next decision clear.</h2>
       </div>
     </Chapter>
   )

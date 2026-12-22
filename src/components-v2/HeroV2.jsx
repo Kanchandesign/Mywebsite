@@ -1,9 +1,9 @@
 function HeroV2() {
   return (
     <section className="v2-hero">
-      <span className="v2-hero__tag">✦ Available for new projects</span>
+      <span className="v2-hero__tag">✦ Looking for my next full-time product design role</span>
       <h1 className="v2-hero__title">
-        UX Designer crafting<br />
+        Product Designer crafting<br />
         <em>intuitive</em> experiences<br />
         at scale.
       </h1>

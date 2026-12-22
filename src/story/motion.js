@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -16,28 +16,40 @@ const read = () => {
   }
 }
 
-/** [live, setLive]. Follows the system setting until the visitor picks one here. */
-export function useMotionPreference() {
-  const [live, setLive] = useState(() => {
-    const saved = read()
-    return saved ? saved === 'on' : !window.matchMedia(QUERY).matches
-  })
-  useEffect(() => {
-    const mq = window.matchMedia(QUERY)
-    const onChange = () => {
-      if (!read()) setLive(!mq.matches)
-    }
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [])
-  const choose = (next) => {
-    try {
-      window.localStorage.setItem(KEY, next ? 'on' : 'off')
-    } catch {
-      /* private mode: the choice lasts for this visit */
-    }
-    setLive(next)
+const listeners = new Set()
+let choice // this visit's choice, for browsers that won't store it
+
+const wantsMotion = () => {
+  const saved = choice ?? read()
+  return saved ? saved === 'on' : !window.matchMedia(QUERY).matches
+}
+
+const subscribe = (fn) => {
+  const mq = window.matchMedia(QUERY)
+  listeners.add(fn)
+  mq.addEventListener('change', fn)
+  return () => {
+    listeners.delete(fn)
+    mq.removeEventListener('change', fn)
   }
+}
+
+const choose = (next) => {
+  choice = next ? 'on' : 'off'
+  try {
+    window.localStorage.setItem(KEY, choice)
+  } catch {
+    /* private mode: the choice lasts for this visit */
+  }
+  listeners.forEach((fn) => fn())
+}
+
+/**
+ * [live, setLive]. Follows the system's reduced-motion setting until the visitor picks one here.
+ * The pre-rendered HTML is always the still version, so every word is readable without JavaScript.
+ */
+export function useMotionPreference() {
+  const live = useSyncExternalStore(subscribe, wantsMotion, () => false)
   return [live, choose]
 }
 

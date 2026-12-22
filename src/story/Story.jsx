@@ -4,7 +4,9 @@ import 'lenis/dist/lenis.css'
 import './Story.css'
 import { gsap, ScrollTrigger, useMotionPreference } from './motion'
 import { chapters } from './storyData'
-import { socialLinks } from '../components-home/homeData'
+import { casePaths } from '../routes'
+import SiteNav from './SiteNav'
+import { MotionSwitch } from './ui'
 import { IllustrationDefs } from '../components-home/illustrations/parts'
 import Opening from './chapters/Opening'
 import Detours from './chapters/Detours'
@@ -17,14 +19,12 @@ import Campfire from './chapters/Campfire'
 /* Where a link to a chapter lands, in screens from its start: once the scene is on and its text is up. */
 const LANDING = { top: 0, about: 1.25, skills: 1.3, process: 1.55, work: 1.2, journey: 1.35, contact: 2 }
 
-function Story({ onOpenProject, savedScroll }) {
+function Story({ onOpenPage, savedScroll }) {
   const [live, setLive] = useMotionPreference()
   const [active, setActive] = useState('top')
   const [tone, setTone] = useState('ink')
-  const [menu, setMenu] = useState(false)
   const lenisRef = useRef(null)
   const irisRef = useRef(null)
-  const menuButton = useRef(null)
 
   const goTo = useCallback(
     (id, immediate) => {
@@ -76,6 +76,7 @@ function Story({ onOpenProject, savedScroll }) {
     let queued = false
     const read = () => {
       queued = false
+      if (!document.getElementById('top')) return // the visitor has left the homepage
       const line = window.innerHeight * (live ? -0.55 : 0.4)
       let current = 'top'
       chapters.forEach((c) => {
@@ -98,46 +99,32 @@ function Story({ onOpenProject, savedScroll }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [live])
 
+  // The page stays covered until the animated version has replaced the still one (see index.html)
   useEffect(() => {
-    if (!menu) return undefined
-    lenisRef.current?.stop()
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setMenu(false)
-        menuButton.current?.focus()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      lenisRef.current?.start()
-    }
-  }, [menu])
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('motion-pending')))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   // Chapter links travel through the story instead of jumping
   const onClick = (e) => {
-    const link = e.target.closest?.('a[href^="#"]')
+    const link = e.target.closest?.('a[href^="#"], a[href^="/"]')
     if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return
-    const id = link.getAttribute('href').slice(1)
-    if (id === 'about-me') {
-      savedScroll.current = window.scrollY
-      return
-    }
+    const href = link.getAttribute('href')
+    if (href === '/about') savedScroll.current = window.scrollY
+    const id = href === '/' ? 'top' : href.match(/^\/?#(.+)/)?.[1]
     if (!chapters.some((c) => c.id === id)) return
     e.preventDefault()
-    window.history.pushState(null, '', `#${id}`)
-    setMenu(false)
-    lenisRef.current?.start()
+    window.history.pushState(null, '', id === 'top' ? '/' : `#${id}`)
     goTo(id)
   }
 
-  // Entering a mission: the screen closes in on the island's colour, then the case study opens
+  // Opening a case study: the screen closes in on the island's colour, then the case study opens
   const enter = (id, e, color) => {
     if (e?.metaKey || e?.ctrlKey || e?.shiftKey) return
     e?.preventDefault()
     savedScroll.current = window.scrollY
     if (!live || !irisRef.current) {
-      onOpenProject(id)
+      onOpenPage(casePaths[id])
       return
     }
     const box = e.currentTarget.getBoundingClientRect()
@@ -146,7 +133,7 @@ function Story({ onOpenProject, savedScroll }) {
     gsap.fromTo(
       irisRef.current,
       { clipPath: `circle(0px at ${at})` },
-      { clipPath: `circle(${Math.hypot(window.innerWidth, window.innerHeight)}px at ${at})`, duration: 0.75, ease: 'power2.in', onComplete: () => onOpenProject(id) },
+      { clipPath: `circle(${Math.hypot(window.innerWidth, window.innerHeight)}px at ${at})`, duration: 0.75, ease: 'power2.in', onComplete: () => onOpenPage(casePaths[id]) },
     )
   }
 
@@ -154,22 +141,10 @@ function Story({ onOpenProject, savedScroll }) {
   return (
     <div className={`story${live ? ' is-live' : ''}`} data-tone={tone} onClick={onClick}>
       <IllustrationDefs />
-      {live ? (
-        <button type="button" className="st-skip" onClick={() => setLive(false)}>
-          Read without animation
-        </button>
-      ) : null}
+      <SiteNav className="st-hud" current={active === 'work' ? 'Work' : active === 'contact' ? 'Contact' : undefined} />
+      <MotionSwitch live={live} setLive={setLive} className="st-motion" />
 
-      <header className="st-hud">
-        <a className="st-logo" href="#top">
-          Kanchan
-        </a>
-        <button ref={menuButton} type="button" className="st-menubtn" aria-expanded={menu} aria-controls="st-menu" onClick={() => setMenu((v) => !v)}>
-          {menu ? 'Close' : 'Map'}
-        </button>
-      </header>
-
-      <nav className="st-trail" aria-label="Chapters">
+      <nav className="st-trail" aria-label="Sections">
         {chapters.map((c) => (
           <a key={c.id} href={`#${c.id}`} aria-current={c.id === active ? 'step' : undefined}>
             <span>{c.label}</span>
@@ -177,36 +152,12 @@ function Story({ onOpenProject, savedScroll }) {
         ))}
       </nav>
 
-      <div id="st-menu" className={`st-menu${menu ? ' is-open' : ''}`} inert={!menu}>
-        <nav className="st-menu__chapters" aria-label="Story map">
-          {chapters.map((c) => (
-            <a key={c.id} href={`#${c.id}`} aria-current={c.id === active ? 'step' : undefined}>
-              {c.label}
-            </a>
-          ))}
-        </nav>
-        <div className="st-menu__side">
-          <a href="#about-me">About me, in full</a>
-          <a href="/resume.pdf?v=20260907" target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
-          {socialLinks.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-              {s.label}
-            </a>
-          ))}
-          <button type="button" aria-pressed={live} onClick={() => { setLive(!live); setMenu(false) }}>
-            Animation: {live ? 'on' : 'off'}
-          </button>
-        </div>
-      </div>
-
       <main key={live ? 'live' : 'still'}>
         <Opening {...props} />
-        <Detours {...props} />
-        <Grove {...props} />
-        <River {...props} />
         <Missions {...props} onOpenProject={enter} />
+        <River {...props} />
+        <Grove {...props} />
+        <Detours {...props} />
         <Climb {...props} />
         <Campfire {...props} />
       </main>

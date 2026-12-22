@@ -3,12 +3,11 @@ import { beat, createWalker, each, gsap } from '../motion'
 import { BLOOMS, World } from '../art'
 import Walker from '../Walker'
 import { Cloud, g, Leaf, Sparkle } from '../../components-home/illustrations/parts'
-import { capabilities, skills } from '../../components-home/homeData'
+import { skills } from '../../components-home/homeData'
 
-const CONTENT = 3.7
+const CONTENT = 3
 const GROUND = 772
 const xOf = (i) => 200 + i * 240
-const heightOf = (value) => 60 + value * 3.3
 const FROM = 0.75
 const TO = 2.75
 
@@ -43,9 +42,7 @@ function build({ tl, el, u, vw, onCleanup }) {
     tl.fromTo(`${plant} .st-sign`, { y: 130 }, { y: 0, duration: 0.2, ease: 'back.out(1.5)' }, t + 0.05)
   })
 
-  beat(tl, '.st-grove-head', 0.75, 2.75)
-  tl.fromTo('.st-tagline', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, 2.85)
-  tl.fromTo('.st-tag', { yPercent: -260, rotate: (i) => (i % 2 ? 16 : -16) }, { yPercent: 0, rotate: (i) => (i % 2 ? 2.5 : -2), duration: 0.35, stagger: 0.05, ease: 'back.out(1.4)' }, 2.85)
+  beat(tl, '.st-grove-head', 0.75)
 }
 
 const art = (
@@ -65,7 +62,7 @@ const art = (
         <path d={`M-100 ${GROUND}H1720V900H-100Z`} fill="#8a6fa8" />
         <path d={`M-100 ${GROUND}H1720V${GROUND + 26}H-100Z`} fill="#a5dcc2" />
         {skills.map((s, i) => {
-          const h = heightOf(s.value)
+          const h = s.height
           const x = xOf(i)
           const bend = i % 2 ? 26 : -26
           return (
@@ -88,9 +85,10 @@ const art = (
               </g>
               <g className="st-sign">
                 <rect x={x - 8} y="826" width="16" height="80" fill="#a87470" />
-                <rect x={x - 104} y="804" width="208" height="58" rx="14" fill={g('cream')} />
-                <text x={x - 88} y="841" fontSize="25" fill="#2d2148" className="st-svgtype">{s.label}</text>
-                <text x={x + 88} y="840" fontSize="20" textAnchor="end" fill="#8a5fb0" className="st-svgtype">{s.value}</text>
+                <rect x={x - 100} y="792" width="200" height="82" rx="14" fill={g('cream')} />
+                {s.sign.map((line, k) => (
+                  <text key={line} x={x} y={(s.sign.length > 1 ? 826 : 842) + k * 32} fontSize="29" textAnchor="middle" fill="#2d2148" className="st-svgtype">{line}</text>
+                ))}
               </g>
             </g>
           )
@@ -107,27 +105,15 @@ const art = (
 
 function Grove({ live }) {
   return (
-    <Chapter id="skills" title="The grove: skills" live={live} content={CONTENT} reveal="hill" build={build} art={art}>
+    <Chapter id="skills" title="Skills" live={live} content={CONTENT} reveal="hill" build={build} art={art}>
       <div className="st-beat st-beat--top st-grove-head">
         <h2 className="st-title">Skills I planted, and keep watering</h2>
       </div>
       <ul className="st-visually-hidden">
         {skills.map((s) => (
-          <li key={s.label}>
-            {s.label}: {s.value} out of 100
-          </li>
+          <li key={s.label}>{s.label}</li>
         ))}
       </ul>
-      <div className="st-tagline">
-        <ul className="st-tags" aria-label="My capabilities">
-          {capabilities.map((c) => (
-            <li key={c.label} className="st-tag">
-              <img src={c.icon} alt="" width="24" height="24" />
-              {c.label}
-            </li>
-          ))}
-        </ul>
-      </div>
     </Chapter>
   )
 }

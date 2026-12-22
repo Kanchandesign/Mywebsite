@@ -1,0 +1,58 @@
+.site-nav {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px clamp(16px, 5vw, 88px);
+}
+
+.site-nav__logo {
+  padding: 6px 0;
+  color: var(--hud, #2d2148);
+  font: 400 clamp(22px, 2.1vw, 30px) / 1 'Darumadrop One', 'Inter', system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.4s ease;
+}
+
+.site-nav nav {
+  display: flex;
+  padding: 4px;
+  border-radius: 24px 18px 26px 16px / 18px 26px 16px 24px;
+  background: #fff;
+}
+
+.site-nav nav a {
+  padding: 11px clamp(8px, 1.3vw, 18px);
+  border-radius: 18px 13px 20px 12px / 13px 20px 12px 18px;
+  color: #2d2148;
+  font: 500 clamp(14px, 1.2vw, 17px) / 1.2 'Inter', system-ui, sans-serif;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+
+.site-nav nav a:hover { background: #ffe9bd; }
+.site-nav nav a[aria-current] { background: #ffd98a; }
+.site-nav a:focus-visible { outline: 3px solid #2d2148; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+
+@media (max-width: 460px) {
+  .site-nav { gap: 6px; padding-inline: 12px; }
+  .site-nav nav a { padding-inline: 7px; }
+  .site-nav__logo { font-size: 20px; }
+  .site-nav__logo span { display: none; }
+}
+
+.motion-switch {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 20px 14px 22px 12px / 14px 22px 12px 20px;
+  background: #fff;
+  color: #2d2148;
+  font: 500 15px/1.2 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.motion-switch:hover { background: #ffe9bd; }
+.motion-switch:focus-visible { outline: 3px solid #2d2148; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }

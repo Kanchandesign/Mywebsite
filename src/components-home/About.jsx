@@ -1,4 +1,4 @@
-import { capabilities, contactEmail, skills } from './homeData'
+import { contactEmail, skills } from './homeData'
 import { Button, CircleText } from './ui'
 
 function About() {
@@ -14,8 +14,8 @@ function About() {
               </div>
               <img className="h-about__photo-border" src="/home/about-border.svg" alt="" aria-hidden="true" />
               <img className="h-about__tape" src="/home/about-tape.svg" alt="" aria-hidden="true" width="247" height="62" />
-              <a className="h-badge h-badge--blue h-about__badge" href={`mailto:${contactEmail}`} aria-label="Available for freelance — email me">
-                <CircleText text="- I AM AVAILABLE - FOR FREELANCE " size={106} fontSize={12.9} />
+              <a className="h-badge h-badge--blue h-about__badge" href={`mailto:${contactEmail}`} aria-label="I’m looking for my next full-time product design role. Email me">
+                <CircleText text="- LOOKING FOR MY NEXT - PRODUCT DESIGN ROLE " size={106} fontSize={9.6} />
                 <img className="h-badge__icon" src="/home/envelope.svg" alt="" width="28" height="19" />
               </a>
             </div>
@@ -43,20 +43,7 @@ function About() {
             <ul className="h-skills">
               {skills.map((s) => (
                 <li key={s.label} className="h-skills__item">
-                  <div className="h-skills__row">
-                    <span>{s.label}</span>
-                    <span>{s.value}%</span>
-                  </div>
-                  <div
-                    className="h-skills__bar"
-                    role="meter"
-                    aria-label={s.label}
-                    aria-valuenow={s.value}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  >
-                    <span style={{ width: `${s.value}%`, background: s.color }} />
-                  </div>
+                  {s.label}
                 </li>
               ))}
             </ul>
@@ -67,23 +54,6 @@ function About() {
           </div>
         </div>
 
-        <div className="h-capabilities">
-          <div className="h-section-head h-section-head--wide">
-            <h2 className="h-h2">My capabilities</h2>
-            <p className="h-lead">
-              The services I offer are meticulously crafted and tailored to cater specifically to your{' '}
-              <strong>unique needs</strong> and <strong>requirements</strong>.
-            </p>
-          </div>
-          <ul className="h-capabilities__list">
-            {capabilities.map((c) => (
-              <li key={c.label} className="h-capabilities__pill">
-                <img src={c.icon} alt="" width="24" height="24" />
-                {c.label}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   )

@@ -9,7 +9,7 @@ function AboutPage() {
         <div className="h-container">
           <h1 className="h-aboutpage__title">About Me</h1>
           <p className="h-aboutpage__lead">
-            Hi, I’m Kanchan! I’m a UX designer specializing in{' '}
+            Hi, I’m Kanchan! I’m a Product Designer specializing in{' '}
             <strong>complex products, AI tools, and technical systems</strong>. I work in the gap between
             infrastructure and the people who have to use it. <strong>Impact, clarity, and problem-solving</strong>{' '}
             are why I became a designer in the first place.
@@ -105,12 +105,12 @@ function AboutPage() {
             ))}
           </ul>
           <div className="h-aboutpage__sign-off">
-            <a className="h-badge h-badge--blue" href={`mailto:${contactEmail}`} aria-label="Available for freelance — email me">
-              <CircleText text="- I AM AVAILABLE - FOR FREELANCE " size={106} fontSize={12.9} />
+            <a className="h-badge h-badge--blue" href={`mailto:${contactEmail}`} aria-label="I’m looking for my next full-time product design role. Email me">
+              <CircleText text="- LOOKING FOR MY NEXT - PRODUCT DESIGN ROLE " size={106} fontSize={9.6} />
               <img className="h-badge__icon" src="/home/envelope.svg" alt="" width="28" height="19" />
             </a>
             <p className="h-aboutpage__note">If you read this far — yay let’s be friends!</p>
-            <Button href="/resume.pdf?v=20260907" target="_blank" rel="noopener noreferrer">
+            <Button href="/resume.pdf?v=20261222" target="_blank" rel="noopener noreferrer">
               View Resume
             </Button>
           </div>

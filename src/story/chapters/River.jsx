@@ -4,11 +4,11 @@ import QuoteIllustration from '../../components-home/illustrations/QuoteIllustra
 import { processSteps } from '../../components-home/homeData'
 
 const QUOTE =
-  'I believe great products aren’t defined by beautiful interfaces. They’re defined by how effortlessly they help people accomplish meaningful goals.'
+  'Complexity in the system doesn’t need to become complexity in the interface.'
 
 const FIRST = 2.05
 const EACH = 0.78
-const CONTENT = FIRST + EACH * 4 + 0.15
+const CONTENT = FIRST + EACH * processSteps.length + 0.15
 
 function build({ tl, el }) {
   // Words light up as you read
@@ -41,7 +41,7 @@ const art = (
 
 function River({ live }) {
   return (
-    <Chapter id="process" title="The river: how I work" live={live} content={CONTENT} reveal="iris" revealAt="50% 100%" build={build} art={art}>
+    <Chapter id="process" title="How I work" live={live} content={CONTENT} reveal="iris" revealAt="50% 100%" build={build} art={art}>
       <blockquote className="st-quote st-title" aria-label={QUOTE}>
         {QUOTE.split(' ').map((w, i) => (
           <span key={i} aria-hidden="true">
@@ -50,7 +50,7 @@ function River({ live }) {
         ))}
       </blockquote>
       <div className="st-beat st-beat--top st-river-head">
-        <h2 className="st-title st-title--sm">Four crossings, every project</h2>
+        <h2 className="st-title st-title--sm">How I work, in three projects</h2>
       </div>
       <ol className="st-rafts">
         {processSteps.map((s) => (

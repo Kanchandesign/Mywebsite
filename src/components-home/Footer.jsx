@@ -5,8 +5,8 @@ function Footer() {
   return (
     <footer className="h-footer" id="contact">
       <div className="h-footer__inner">
-        <a className="h-badge h-badge--yellow h-footer__badge" href={`mailto:${contactEmail}`} aria-label="Available for freelance — email me">
-          <CircleText text="– I AM AVAILABLE – FOR FREELANCE " size={100} fontSize={10} fontWeight={700} />
+        <a className="h-badge h-badge--yellow h-footer__badge" href={`mailto:${contactEmail}`} aria-label="I’m looking for my next full-time product design role. Email me">
+          <CircleText text="– LOOKING FOR MY NEXT – PRODUCT DESIGN ROLE " size={100} fontSize={7.6} fontWeight={700} />
           <img className="h-badge__icon" src="/home/footer-envelope.svg" alt="" width="28" height="19" />
         </a>
 

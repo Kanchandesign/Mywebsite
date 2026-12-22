@@ -2,39 +2,39 @@
 // components-home/homeData.js, so there is one place to edit each of them.
 
 export const chapters = [
-  { id: 'top', label: 'Opening', tone: 'ink' },
-  // The first two places are dark, the last two bright: the frame changes colour with them
-  { id: 'about', label: 'The detours', tone: 'light', inkFrom: 2.55 },
-  { id: 'skills', label: 'The grove', tone: 'ink' },
-  { id: 'process', label: 'The river', tone: 'ink' },
-  { id: 'work', label: 'The missions', tone: 'ink' },
-  { id: 'journey', label: 'The climb', tone: 'light' },
-  { id: 'contact', label: 'The campfire', tone: 'light' },
+  { id: 'top', label: 'Intro', tone: 'ink' },
+  { id: 'work', label: 'Work', tone: 'ink' },
+  { id: 'process', label: 'How I work', tone: 'ink' },
+  { id: 'skills', label: 'Skills', tone: 'ink' },
+  // The first two places on this road are dark, the last two bright: the frame changes colour with them
+  { id: 'about', label: 'My story', tone: 'light', inkFrom: 2.55 },
+  { id: 'journey', label: 'Experience', tone: 'light' },
+  { id: 'contact', label: 'Contact', tone: 'light' },
 ]
 
 export const detours = [
   {
     when: '2020',
     title: 'The world shut down.',
-    body: 'I had just finished 12th grade when the pandemic hit. Then I fell ill and lost a year to recovery. I still ranked around 3,000 in India for architecture, and missed the admission window.',
+    body: 'I had just finished school when the pandemic hit. Then I fell ill and lost a year to recovery. I still ranked around 3,000 in India for architecture, but missed the admission window.',
     tone: 'light',
   },
   {
     when: '2021',
     title: 'Then, a spark.',
-    body: 'Stuck at home, I found freelancing through Google and YouTube. I pitched for small logo jobs on Upwork and learned that the thing I loved had a name: graphic design.',
+    body: 'Stuck at home, I taught myself to freelance and pitched for small logo jobs on Upwork. The thing I loved turned out to have a name: design.',
     tone: 'light',
   },
   {
     when: '2022',
     title: 'One yes was enough.',
-    body: 'After a few rejections I landed an internship. Two months in, it became a full-time job. Six months later, a promotion. Six more, my first raise.',
+    body: 'After a few rejections, I landed an internship. It became a full-time job in two months and a promotion six months later. I moved into web design, and wanted to go deeper than how things looked.',
     tone: 'ink',
   },
   {
     when: '2023',
     title: 'But why do people do that?',
-    body: 'I joined HestaBit as a UI/UX designer and switched my degree to psychology. I wanted to know what makes people act, not only what looks good.',
+    body: 'I joined HestaBit and switched my degree to psychology. If I was going to design people’s decisions, I wanted to understand how they make them.',
     tone: 'ink',
   },
 ]
@@ -44,25 +44,31 @@ export const climb = [
     when: 'March 2021 – February 2022',
     title: 'Freelance product designer',
     place: 'Remote',
-    body: 'Sketched and prototyped first versions of products with early-stage founders, then reshaped them around what users said.',
+    body: 'Worked with early-stage founders to sketch and prototype first versions of their products, then revised them using early user feedback.',
   },
   {
     when: 'February 2022 – March 2023',
     title: 'Graphic & visual designer',
     place: 'AB Web Technologies, Noida',
-    body: 'Built visual identities, type and layout systems. That groundwork led straight into product UX.',
+    body: 'Built visual identities, type and layout systems, then moved into web design. This is where structure started to interest me more than style.',
   },
   {
-    when: 'April 2023 – Present',
-    title: 'Product & UI/UX designer',
+    when: 'April 2023 – July 2026',
+    title: 'Product Designer',
     place: 'HestaBit, Noida',
-    body: 'Own UX for 10+ web and mobile enterprise products. 220+ production-ready screens and a design system of 80+ components.',
+    body: 'Designed enterprise web and mobile products from requirements to QA, six of them AI applications. I also built the shared component system that kept them consistent.',
   },
   {
     when: 'July 2026',
     title: 'BA in Psychology',
     place: 'IGNOU, alongside full-time work',
-    body: 'Mental models and human behaviour, applied to complex interfaces every working day.',
+    body: 'A degree in how people think and decide, earned while designing products that ask them to do both.',
+  },
+  {
+    when: 'August – October 2026',
+    title: 'Founder',
+    place: 'GiftingCraft',
+    body: 'Made and sold handmade flowers and accessories through Meesho, an event stall and the local market. Sales didn’t cover what I invested, so I closed it. I had put too much into making products and too little into reaching customers.',
   },
 ]
 

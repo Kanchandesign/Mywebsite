@@ -43,7 +43,7 @@ html:has(.story) {
   text-wrap: balance;
 }
 
-.st-title--xl { font-size: clamp(50px, 6.6vw, 122px); line-height: 0.96; }
+.st-title--xl { font-size: clamp(42px, 5.3vw, 98px); line-height: 1; }
 .st-title--md { font-size: clamp(34px, 4vw, 66px); }
 .st-title--sm { font-size: clamp(28px, 2.9vw, 46px); }
 
@@ -109,63 +109,16 @@ html:has(.story) {
   box-shadow: 0 0 0 3px #fff;
 }
 
-/* ---------- Fixed frame: logo, map, trail ---------- */
+/* ---------- Fixed frame: header, animation switch, section dots ---------- */
 
-.st-hud {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 60;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px var(--edge);
-  pointer-events: none;
-}
-
+.story .st-hud { position: fixed; inset: 0 0 auto; pointer-events: none; }
 .st-hud > * { pointer-events: auto; }
-
-.st-logo {
-  font-family: var(--display);
-  font-size: 30px;
-  line-height: 1;
-  color: var(--hud, var(--ink));
-  text-decoration: none;
-  transition: color 0.4s ease;
-}
-
 .story[data-tone='light'] { --hud: var(--cream); }
 
-.st-menubtn {
-  min-width: 78px;
-  padding: 11px 20px 13px;
-  border: 0;
-  border-radius: 20px 14px 22px 12px / 14px 22px 12px 20px;
-  background: #fff;
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 19px;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform 0.18s ease;
-}
-
-.st-menubtn:hover { transform: rotate(-3deg) scale(1.05); }
-
-.st-skip {
-  position: fixed;
-  top: 14px;
-  left: 50%;
-  z-index: 70;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--ink);
-  color: #fff;
-  font: 500 15px/1 var(--body);
-  transform: translate(-50%, -90px);
-}
-
-.st-skip:focus-visible { transform: translate(-50%, 0); }
+/* While scenes play, the words sit at the top and the switch rests on the ground below them.
+   On the still page it stays in the header instead of floating over the text. */
+.st-motion { position: absolute; z-index: 56; top: 74px; right: clamp(16px, 5vw, 88px); }
+.is-live .st-motion { position: fixed; top: auto; right: auto; bottom: 18px; left: clamp(16px, 5vw, 88px); }
 
 .st-trail {
   position: fixed;
@@ -218,60 +171,6 @@ html:has(.story) {
 @media (min-width: 1000px) {
   .is-live .st-trail { display: flex; }
 }
-
-.st-menu {
-  position: fixed;
-  inset: 0;
-  z-index: 58;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: 40px clamp(40px, 12vw, 220px);
-  padding: 100px var(--edge) 60px;
-  overflow: auto;
-  background: #ffe3b0;
-  color: var(--ink);
-  clip-path: circle(0% at calc(100% - 90px) 44px);
-  visibility: hidden;
-  transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.6s;
-}
-
-.st-menu.is-open {
-  clip-path: circle(150% at calc(100% - 90px) 44px);
-  visibility: visible;
-  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
-}
-
-.story:has(.st-menu.is-open) { --hud: var(--ink); }
-
-.st-menu__chapters { display: flex; flex-direction: column; }
-
-.st-menu__chapters a {
-  font-family: var(--display);
-  font-size: clamp(34px, min(7.4vh, 6vw), 68px);
-  line-height: 1.14;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.25s ease, color 0.2s ease;
-}
-
-.st-menu__chapters a:hover { transform: translateX(14px); color: #b3478a; }
-.st-menu__chapters a[aria-current] { color: #b3478a; }
-.st-menu__side { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
-
-.st-menu__side > * {
-  padding: 8px 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: 500 18px/1.3 var(--body);
-  text-decoration: underline;
-  text-decoration-color: #2d214855;
-  text-underline-offset: 5px;
-  cursor: pointer;
-}
-
-.st-menu__side > *:hover { text-decoration-color: currentColor; }
 
 .st-iris { position: fixed; inset: 0; z-index: 80; display: none; }
 
@@ -377,6 +276,7 @@ html:has(.story) {
 .st-sky-lamp { background: linear-gradient(#2c2358 0%, #64417e 50%, #c77c8f 100%); }
 .st-sky-city { background: linear-gradient(#a9d8f3 0%, #dcecf3 50%, #fff0d2 100%); }
 .st-sky-mind { background: linear-gradient(#ffc9d9 0%, #ffe0d4 50%, #e2f6e6 100%); }
+.st-sky-stall { background: linear-gradient(#ffd9b8 0%, #ffe9cf 50%, #fff6e4 100%); }
 .st-sky-grove { background: linear-gradient(#bdebe0 0%, #dff7e6 55%, #f7fbd9 100%); }
 .st-sky-river { background: #e4cee6; }
 .st-sky-air { background: linear-gradient(#a7d6f5 0%, #d3ebfb 45%, #fdeef6 100%); }
@@ -400,6 +300,7 @@ html:has(.story) {
 .st-word { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; white-space: nowrap; }
 .st-hello { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, 2.4vh, 30px); }
 .st-hello .st-title > span { display: block; }
+.st-hello .st-word { padding-block: 0.16em; margin-block: -0.16em; } /* room for the tails of g and p */
 .st-hello__rest { display: flex; flex-direction: column; gap: 26px; }
 .is-live .st-hello { position: absolute; left: var(--edge); top: 14%; width: min(50vw, 960px); }
 .is-live .st-hello .st-text { max-width: 27em; }
@@ -441,32 +342,10 @@ html:has(.story) {
 .st-bloom__hover { transition: transform 0.6s cubic-bezier(0.3, 2.2, 0.4, 1); }
 .st-plant:hover .st-bloom__hover { transform: scale(1.18) rotate(16deg); }
 
-.st-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 16px; }
-
-.st-tag {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 13px 22px 14px 18px;
-  border-radius: 14px 20px 14px 22px;
-  background: #fff;
-  font-family: var(--display);
-  font-size: clamp(18px, 1.6vw, 25px);
-  line-height: 1.1;
-}
-
-.is-live .st-tagline { position: absolute; inset: 0 var(--edge) auto; }
-.is-live .st-tags { padding-top: 13vh; }
-
-.is-live .st-tag::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  height: 40vh;
-  border-left: 2px solid #6cae8d;
-}
+/* The signs stand clear of the animation switch */
+.is-live .st-grove-cam { bottom: 72px; }
+.is-live .st-skills .st-art { background: #8a6fa8; }
+.is-live .st-skills .st-sky-grove { bottom: 72px; }
 
 /* The river */
 .st-river-art { position: absolute; inset: 0; transform-origin: 44% 38%; }
@@ -492,6 +371,7 @@ html:has(.story) {
 /* The missions */
 .st-sea { position: absolute; left: 0; top: 0; }
 .st-isle { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(840 * var(--u)); perspective: 1400px; }
+.st-isle--small { width: calc(560 * var(--u)); }
 .st-isle__float { position: relative; animation: st-bob 6s ease-in-out infinite alternate; }
 @keyframes st-bob { from { transform: translateY(-8px); } to { transform: translateY(10px); } }
 .st-isle__svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -518,10 +398,11 @@ html:has(.story) {
 .st-mission__kind { font-weight: 600; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.4; }
 .st-mission__tags { font-size: 16px; }
 .st-mission__still { width: min(100%, 600px); height: auto; border-radius: 20px; }
+.st-mission--small .st-mission__still { width: min(100%, 380px); }
 .is-live .st-mission__still { display: none; }
 .is-live .st-mission { top: 22%; }
 .story:not(.is-live) .st-sea { display: none; }
-.story:not(.is-live) .st-work .st-art { height: calc(520 * var(--u)); }
+.story:not(.is-live) .st-work .st-art { height: calc(270 * var(--u)); }
 
 .st-cloudbank { position: absolute; left: -4%; top: 0; width: 108%; height: 46vh; pointer-events: none; }
 
@@ -566,7 +447,6 @@ html:has(.story) {
   /* The mountain rises behind the words here */
   .is-live .st-journey .st-copy { background: linear-gradient(#33296e 0%, #33296ed9 32%, #33296e00 48%); }
   .is-live .st-opening-out { top: 15%; font-size: 52px; }
-  .is-live .st-tag::before { display: none; }
 
   .is-live .st-beat--side,
   .is-live .st-mission,
@@ -584,25 +464,37 @@ html:has(.story) {
   .is-live .st-quote { top: 13%; }
   .is-live .st-raft { padding: 28px 28px 36px; gap: 11px; top: 25%; }
   .st-isle { width: min(88vw, calc(620 * var(--u))); }
+  .st-isle--small { width: min(62vw, calc(440 * var(--u))); }
   .st-balloon { right: 3%; top: 41%; width: calc(84 * var(--u)); }
   .st-sun { left: 30%; top: 47%; }
   .st-facts { gap: 12px 28px; }
-  .st-moon { right: 8%; top: 9%; opacity: 0.35; }
-  .is-live .st-tags { padding-top: 11vh; gap: 12px 10px; }
-  .is-live .st-tag { padding: 9px 14px 10px 11px; }
+  .st-moon { display: none; }
   .is-live .st-river-art { top: 22%; }
 }
 
 @media (max-width: 560px) {
-  .st-hud { padding-block: 16px; }
+  /* Three lines here too, which keeps the buttons clear of the sky and the character */
+  .st-hello .st-title--xl { font-size: 8.9vw; }
+  .story.is-live .st-top { --u: calc(100lvh * 0.48 / 900); }
   .st-btn { font-size: 19px; padding: 13px 22px 15px; }
+}
+
+/* Short phones: a smaller scene keeps the clouds below the buttons */
+@media (max-width: 560px) and (max-height: 700px) {
+  .story.is-live .st-top { --u: calc(100lvh * 0.4 / 900); }
+}
+
+/* Wide screens: the headline is always three lines, sized to stop before the pen */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .st-hello .st-title--xl { font-size: clamp(42px, 5vw, 92px); }
+  .st-hello .st-title > span { white-space: nowrap; }
 }
 
 /* Short laptop screens */
 @media (max-height: 720px) and (min-aspect-ratio: 1/1) {
   .is-live .st-beat--side, .is-live .st-mission, .is-live .st-hello, .is-live .st-goodbye { top: 13%; gap: 12px; }
   .st-title { font-size: clamp(32px, 4.2vw, 60px); }
-  .st-title--xl { font-size: clamp(44px, 6vw, 90px); }
+  .st-title--xl { font-size: clamp(42px, 5vw, 76px); }
   .st-text { font-size: 16px; line-height: 1.45; }
 }
 
@@ -615,7 +507,12 @@ html:has(.story) {
 @media (min-width: 900px) {
   .story:not(.is-live) :is(.st-about, .st-journey, .st-work) .st-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px clamp(40px, 6vw, 110px); }
   .story:not(.is-live) .st-missions-end { grid-column: 1 / -1; }
-  .story:not(.is-live) .st-rafts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 80px; }
-  .story:not(.is-live) .st-tags { justify-content: flex-start; }
+  .story:not(.is-live) .st-rafts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 80px; }
   .story:not(.is-live) :is(.st-top, .st-contact) .st-copy { position: absolute; left: 0; top: 11%; width: 44%; padding-block: 0; background: none; }
+}
+
+/* Without animation, phones: name, role and the work button come before the picture */
+@media (max-width: 899px) {
+  .story:not(.is-live) .st-top .st-clip { display: flex; flex-direction: column-reverse; }
+  .story:not(.is-live) .st-top .st-copy { padding-block: 132px 28px; background: #f6b9cf; }
 }

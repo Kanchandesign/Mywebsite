@@ -36,12 +36,6 @@ function Work({ onOpenProject }) {
           ))}
         </div>
 
-        <div className="h-work__more">
-          <p>Are you ready to see more?</p>
-          <Button href="https://www.behance.net/kanchansingh11" target="_blank" rel="noopener noreferrer">
-            See All Works
-          </Button>
-        </div>
       </div>
     </section>
   )

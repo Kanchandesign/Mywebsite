@@ -64,15 +64,15 @@ const art = (
 
 function Campfire({ live }) {
   return (
-    <Chapter id="contact" title="The campfire: contact" last live={live} content={CONTENT} reveal="iris" revealAt="78% 20%" build={build} art={art}>
+    <Chapter id="contact" title="Contact" last live={live} content={CONTENT} reveal="iris" revealAt="78% 20%" build={build} art={art}>
       <div className="st-beat st-beat--side st-beat--light st-goodbye">
-        <h2 className="st-title">Let’s talk about your project.</h2>
+        <h2 className="st-title st-title--md">I’m looking for my next product design role.</h2>
         <p className="st-text">
-          Got a project in mind? Let’s create something great. We can transform that idea into a real product.
+          If you’re hiring for AI, SaaS or complex products, I’d love to talk.
         </p>
         <p className="st-actions">
-          <StoryLink href={`mailto:${contactEmail}`}>Get in touch</StoryLink>
-          <StoryLink href="/resume.pdf?v=20260907" newTab quiet>
+          <StoryLink href={`mailto:${contactEmail}`}>Email me</StoryLink>
+          <StoryLink href="/resume.pdf?v=20261222" newTab quiet>
             View resume
           </StoryLink>
         </p>

@@ -7,3 +7,12 @@ export function StoryLink({ href, quiet, newTab, onClick, children }) {
     </a>
   )
 }
+
+/** Turns the scroll animation off and on. The choice is remembered (see useMotionPreference). */
+export function MotionSwitch({ live, setLive, className = '' }) {
+  return (
+    <button type="button" className={`motion-switch ${className}`} onClick={() => setLive(!live)}>
+      {live ? 'Read without animation' : 'Turn animation on'}
+    </button>
+  )
+}

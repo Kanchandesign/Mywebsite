@@ -1,15 +1,22 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
+import App, { redirectOldLinks } from './AppStory'
+import { loadPage } from './pages'
+import { findRoute, routes } from './routes'
 
-// ── Switch which portfolio renders by commenting/uncommenting one line ──
-// import App from './App'     // previous sidebar site
-// import App from './AppV2'   // experimental site
-// import App from './AppHome' // homepage from Figma (My Portfolio → Body)
-import App from './AppStory'   // animated story homepage
+const root = document.getElementById('root')
+const route = findRoute(window.location.pathname) ?? routes[0]
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+loadPage[route.page]().then(({ default: Page }) => {
+  const app = (
+    <React.StrictMode>
+      <App initial={{ route, Page }} />
+    </React.StrictMode>
+  )
+  // The build puts each page's finished HTML in #root; the dev server leaves it empty
+  if (root.firstElementChild) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+})
+
+window.addEventListener('hashchange', redirectOldLinks)

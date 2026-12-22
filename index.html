@@ -10,26 +10,56 @@
 
       gtag('config', 'G-DLKHDSLC98');
     </script>
+    <script>
+      // Links from before each page had its own address. A server never sees the part after "#",
+      // so the browser sends them on, before anything is drawn.
+      window.__oldLink = function (hash) {
+        return {
+          '#case-1': '/work/helpline-club',
+          '#case-2': '/work/gaia',
+          '#case-3': '/work/y22-ai',
+          '#case-4': '/work/career-compass-ai',
+          '#about-me': '/about',
+        }[hash]
+      }
+      if (location.pathname === '/' && window.__oldLink(location.hash)) location.replace(window.__oldLink(location.hash))
+      else if (location.pathname === '/') {
+        // The homepage arrives as a still, readable page. If the animated one is about to replace it,
+        // cover it for a moment so the two don't flash past each other.
+        var motion = null
+        try { motion = localStorage.getItem('story-motion') } catch (e) {}
+        if (motion ? motion === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('motion-pending')
+          setTimeout(function () { document.documentElement.classList.remove('motion-pending') }, 3000)
+        }
+      }
+    </script>
+    <style>
+      .motion-pending body { background: #f6b9cf; }
+      .motion-pending #root { visibility: hidden; }
+    </style>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kanchan Singh | UI/UX Designer Portfolio & Projects</title>
-    <meta name="description" content="UI/UX designer portfolio — product design, mobile apps, and case studies by Kanchan Singh." />
+    <title>Kanchan Singh | Product Designer</title>
+    <meta name="description" content="I design AI products people can understand and question. At HestaBit, I worked on hiring, sales coaching and voice." />
+
+    <link rel="canonical" href="https://kanchan.work/" />
 
     <!-- Open Graph / social preview -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kanchan.work/" />
-    <meta property="og:title" content="Kanchan Singh | UI/UX Designer Portfolio & Projects" />
-    <meta property="og:description" content="UI/UX designer portfolio — product design, mobile apps, and case studies by Kanchan Singh." />
-    <meta property="og:image" content="https://kanchan.work/og-image.jpg" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="642" />
+    <meta property="og:title" content="Kanchan Singh | Product Designer" />
+    <meta property="og:description" content="I design AI products people can understand and question. At HestaBit, I worked on hiring, sales coaching and voice." />
+    <meta property="og:image" content="https://kanchan.work/share/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kanchan Singh | UI/UX Designer Portfolio & Projects" />
-    <meta name="twitter:description" content="UI/UX designer portfolio — product design, mobile apps, and case studies by Kanchan Singh." />
-    <meta name="twitter:image" content="https://kanchan.work/og-image.jpg" />
+    <meta name="twitter:title" content="Kanchan Singh | Product Designer" />
+    <meta name="twitter:description" content="I design AI products people can understand and question. At HestaBit, I worked on hiring, sales coaching and voice." />
+    <meta name="twitter:image" content="https://kanchan.work/share/home.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

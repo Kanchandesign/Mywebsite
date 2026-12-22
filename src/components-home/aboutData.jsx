@@ -2,65 +2,71 @@
 import { contactEmail, socialLinks } from './homeData'
 
 export const photos = [
-  { src: '/about/portrait.png', caption: 'This is me — usually with a smile', position: 'top' },
-  { src: '/about/evening.png', caption: 'A quiet pause between projects' },
-  { src: '/about/workspace.png', caption: 'Currently in Figma more than I care to admit' },
-  { src: '/about/desk.png', caption: 'Where the work actually happens' },
+  { src: '/about/portrait.webp', caption: 'This is me — usually with a smile', position: 'top' },
+  { src: '/about/evening.webp', caption: 'A quiet pause between projects' },
+  { src: '/about/workspace.webp', caption: 'Currently in Figma more than I care to admit' },
+  { src: '/about/desk.webp', caption: 'Where the work actually happens' },
   { src: '/about/life.webp', caption: 'A little life outside the screen' },
 ]
 
 export const detours = [
   {
-    title: 'The Pandemic & The Reset',
+    title: 'A plan that didn’t survive 2020',
     background: '#fbebea',
     paragraphs: [
-      'Right after I finished my 12th grade, the pandemic hit. The world shut down, uncertainty was everywhere, and standard college admissions became impossible. To make things harder, I fell severely ill, losing an entire year (2020 to 2021) purely to recovery.',
-      'During this phase, I self-studied for the JEE Mains Paper 2 (B.Arch). Even though I froze during the actual exam, I still managed an All India Rank around 3,000. But due to a lack of guidance, I missed the admission application windows. Navigating everything without proper information made things incredibly difficult, so I decided to take charge of my own destiny.',
+      'I had just finished school when the pandemic hit. Then I fell seriously ill and lost a year to recovery.',
+      'I taught myself for the architecture entrance exam in that time and ranked around 3,000 in India, but I missed the application windows. Nobody had shown me how the process worked, so I decided to find my own way forward.',
     ],
   },
   {
-    title: 'The Hustle & The Spark',
+    title: 'A logo job that changed the direction',
     background: '#dbf5f0',
     paragraphs: [
-      'Isolated and trying to figure out a path forward, I turned to Google and YouTube. I discovered freelancing and thought, “Let’s try this to stand on my own feet.” I started pitching on Upwork, landing minor logo design projects. I quickly realized I loved the work, discovered it belonged to a broader field called **Graphic Design**, and immersed myself in learning everything about it.',
+      'Stuck at home, I turned to Google and YouTube, found freelancing, and started pitching on Upwork. The first jobs were small logos. I loved the work before I knew it was called **graphic design**, and then I set out to learn everything I could about it.',
     ],
   },
   {
-    title: 'The Corporate Proof',
+    title: 'From how it looks to why it works',
     background: '#ffe3fb',
     paragraphs: [
-      'In February 2022, after facing 2–3 initial rejections, I secured a graphic design internship. I put everything into my work. Within just two months, the team offered me a full-time role. Six months later, I was promoted. Another six months later, I earned my first salary hike.',
-      'By this point, I had naturally transitioned into website design. I loved building interfaces, but I wanted to go deeper than just making things look visually good. I wanted to understand the backend, the functional UX, and the architecture of why things worked.',
+      'In February 2022, after a few rejections, I got a graphic design internship. It became a full-time role within two months, and a promotion followed six months later.',
+      'The work moved into websites, and my questions changed with it. Making something look right was no longer enough. I wanted to understand the structure underneath, and why some interfaces work when others don’t.',
     ],
   },
   {
-    title: 'Stepping into Deep Product Design',
+    title: 'Product design, and a degree to match',
     background: '#e3f2ff',
     paragraphs: [
-      'Knowing I wanted to focus strictly on core UI/UX, I started interviewing again. I faced rejections, and I turned down offers that didn’t match my focus, until I joined **HestaBit** as a UI/UX Designer in April 2023. At the time, I was also pursuing a regular B.Sc. degree, but balancing intense full-time design workloads with heavy science practicals became impossible.',
-      'I paused, researched alternative paths, and made a strategic choice to switch to a distance-learning **BA in Psychology**. As a naturally curious person, I had always been fascinated by human behavior—why people take certain actions and what triggers their decisions.',
+      'I turned down offers that would have pulled me away from UX, and joined **HestaBit** in April 2023.',
+      'I was studying for a B.Sc. at the time, and full-time work left no room for lab practicals. So I switched to a distance-learning **BA in Psychology**. It answered the question I kept running into at work: why do people do what they do?',
+    ],
+  },
+  {
+    title: 'Trying something of my own',
+    background: '#fff1cf',
+    paragraphs: [
+      'In August 2026 I started GiftingCraft, selling handmade flowers and accessories. It didn’t make back what I invested, and I closed it in October. I learned that making a good product isn’t enough if people never find it.',
     ],
   },
 ]
 
 export const highlights = [
-  { value: '90%', label: 'Salary hike in my first year and a half', color: '#fbebea' },
-  { value: '70%', label: 'Salary hike in my second year', color: '#dbf5f0' },
-  { value: '3+', label: 'Years designing digital products', color: '#e3e3ff' },
+  { value: '10+', label: 'Enterprise products at HestaBit', color: '#dbf5f0' },
+  { value: '6', label: 'AI applications among them', color: '#fbebea' },
+  { value: '80+', label: 'Components in a shared design system', color: '#e3e3ff' },
 ]
 
 export const connect = [
   { label: 'Email', value: contactEmail, href: `mailto:${contactEmail}` },
   { label: 'LinkedIn', value: '@kanchan-singh', href: socialLinks.find((s) => s.label === 'LinkedIn')?.href },
   { label: 'Dribbble', value: '@KanchanS19', href: socialLinks.find((s) => s.label === 'Dribbble')?.href },
-  { label: 'Behance', value: '@kanchansingh11', href: socialLinks.find((s) => s.label === 'Behance')?.href },
 ]
 
 export const today = [
-  'Studying psychology while designing enterprise systems became my ultimate unfair advantage. As a UX designer, understanding human behavior allowed me to design with profound empathy. I began building interfaces that systematically eliminated cognitive load, ensuring users felt completely unburdened and at ease while navigating complex software.',
-  'I put these exact behavioral principles into practice on **Helpline Club**, our Voice AI platform, delivering some of my finest architecture work. My contributions drove massive business value, translating into a **90% salary hike** in my first year and a half, followed by a **70% hike** in my second year.',
-  'After driving massive growth at HestaBit, I am now looking for my next challenge—ready to bring my experience in complex systems and human psychology to a high-impact product team.',
-  'With AI reshaping everything, I believe in this craft more than ever. The workflows have changed. I remember how boxed-in design used to feel, capped by what we could create on a canvas. Now, whatever we can imagine, we can actually build. That makes us the **most powerful generation of designers to ever exist**—and I am ready for the next complex challenge.',
+  'At HestaBit I designed AI products, dashboards and enterprise workflows for web and mobile. The domains changed, but one question kept coming back: **what does this person need to decide right now?**',
+  'Psychology changed how I answer it. On **Helpline Club**, a voice AI companion, it’s why streaks stay in the background: pushing people too hard to return could turn a supportive conversation into a game.',
+  'AI has changed how I work, too. I use language models to map information architecture, look for edge cases and refine interface copy. Deciding what’s worth building, and what to leave out, is still my job.',
+  'Most of my work has been in a service environment, where I often handed over a product before its results came in. I’m now looking for a team where I can **stay with the outcome**: ship, measure, learn and improve.',
 ]
 
 /** Renders **bold** segments. */

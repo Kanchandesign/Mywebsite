@@ -29,7 +29,7 @@ export function Button({ href, onClick, children, ...rest }) {
   )
 }
 
-/** Text set around a circle, used by the "available for freelance" badges. */
+/** Text set around a circle, used by the round contact badges. */
 export function CircleText({ text, size, fontSize, fontWeight = 500 }) {
   const id = useId().replace(/:/g, '')
   const r = size / 2 - fontSize * 0.8

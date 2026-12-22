@@ -7,11 +7,11 @@ import { facts } from '../../components-home/homeData'
 import { climb } from '../storyData'
 
 const H = 2600
-const TRAIL = 'M800 2500C980 2480 1200 2420 1300 2280C1200 2150 980 2090 900 1900C1000 1760 1240 1670 1290 1500C1200 1380 1060 1270 1010 1120C1060 960 1130 820 1160 646'
-const CAMPS = [[1300, 2280], [900, 1900], [1290, 1500], [1010, 1120]]
+const TRAIL = 'M800 2500C980 2490 1220 2440 1300 2310C1220 2180 980 2130 890 1970C980 1840 1230 1790 1290 1640C1200 1510 1010 1470 960 1310C1010 1190 1170 1130 1200 990C1190 880 1165 780 1160 646'
+const CAMPS = [[1300, 2310], [890, 1970], [1290, 1640], [960, 1310], [1200, 990]]
 const FROM = 0.7
-const TO = 4.5
-const CONTENT = 5.5
+const TO = 6
+const CONTENT = 7.2
 
 function build({ tl, el, u, vw, vh, portrait, onCleanup }) {
   const walker = createWalker(el.querySelector('.st-walker'))
@@ -47,7 +47,7 @@ function build({ tl, el, u, vw, vh, portrait, onCleanup }) {
     // Follow the climber, but never show past the edges of the world
     const worldW = 1600 * s
     const camX = portrait() ? vw() * 0.5 - x * s : gsap.utils.clamp(Math.min(0, vw() - worldW), Math.max(0, vw() - worldW), vw() - worldW)
-    const camY = gsap.utils.clamp(0, H * s - vh(), (H - y) * s - vh() * (portrait() ? 0.26 : 0.36))
+    const camY = gsap.utils.clamp(0, H * s - vh(), (H - y) * s - vh() * (portrait() ? 0.2 : 0.36))
     gsap.set(cam, { x: camX, y: camY })
     gsap.set(back, { y: camY * 0.3 })
     lit.forEach((p) => p.setAttribute('stroke-dashoffset', String(1 - state.f)))
@@ -55,16 +55,16 @@ function build({ tl, el, u, vw, vh, portrait, onCleanup }) {
   lit.forEach((p) => p.setAttribute('stroke-dasharray', '1 1'))
   place()
   tl.to(state, { f: 1, duration: TO - FROM, onUpdate: place }, FROM)
-  tl.fromTo('.st-sky-night', { opacity: 0 }, { opacity: 1, duration: 2.4 }, 1.8)
+  tl.fromTo('.st-sky-night', { opacity: 0 }, { opacity: 1, duration: 3 }, 2.2)
 
   climb.forEach((_, i) => {
     const t = FROM + (TO - FROM) * fractions[i]
-    const next = i < 3 ? FROM + (TO - FROM) * fractions[i + 1] : TO
-    beat(tl, `.st-climbbeat--${i}`, Math.max(0.85, t - 0.32), Math.min(t + 0.42, next - 0.47))
+    const next = i < CAMPS.length - 1 ? FROM + (TO - FROM) * fractions[i + 1] : TO + 0.42 // the last stop has the most to read
+    beat(tl, `.st-climbbeat--${i}`, Math.max(0.85, t - 0.32), Math.min(t + (i < CAMPS.length - 1 ? 0.42 : 0.7), next - 0.47))
     tl.fromTo(`.st-camp--${i} .st-campglow`, { opacity: 0, scale: 0.3, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.12 }, t - 0.02)
     tl.fromTo(`.st-camp--${i} .st-campflag`, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.14, ease: 'back.out(2)' }, t)
   })
-  beat(tl, '.st-view', TO - 0.12)
+  beat(tl, '.st-view', TO + 0.12)
 }
 
 const art = (
@@ -101,11 +101,11 @@ const art = (
         {CAMPS.map(([x, y], i) => (
           <g key={x + y} className={`st-camp st-camp--${i}`}>
             <circle className="st-campglow" cx={x + 70} cy={y - 40} r="130" fill="url(#il-ember)" />
-            <path d={`M${x + 30} ${y + 8}L${x + 92} ${y - 88}L${x + 154} ${y + 8}Z`} fill={g(['peach', 'butter', 'aqua', 'orchid'][i])} />
+            <path d={`M${x + 30} ${y + 8}L${x + 92} ${y - 88}L${x + 154} ${y + 8}Z`} fill={g(['peach', 'butter', 'aqua', 'orchid', 'leaf'][i])} />
             <path d={`M${x + 92} ${y - 88}L${x + 74} ${y + 8}H${x + 112}Z`} fill="#3b3170" opacity="0.55" />
             <path d={`M${x - 46} ${y + 6}V${y - 128}`} stroke="#ffeab0" strokeWidth="8" strokeLinecap="round" />
             <g className="st-campflag">
-              <path d={`M${x - 42} ${y - 126}L${x + 34} ${y - 100}L${x - 42} ${y - 74}Z`} fill={g(['pink', 'mint', 'butter', 'aqua'][i])} />
+              <path d={`M${x - 42} ${y - 126}L${x + 34} ${y - 100}L${x - 42} ${y - 74}Z`} fill={g(['pink', 'mint', 'butter', 'aqua', 'pink'][i])} />
             </g>
           </g>
         ))}
@@ -125,7 +125,7 @@ const art = (
 
 function Climb({ live }) {
   return (
-    <Chapter id="journey" title="The climb: experience" live={live} content={CONTENT} reveal="hill" build={build} art={art}>
+    <Chapter id="journey" title="Experience" live={live} content={CONTENT} reveal="hill" build={build} art={art}>
       {climb.map((c, i) => (
         <div key={c.when} className={`st-beat st-beat--side st-beat--light st-climbbeat--${i}`}>
           <p className="st-year">{c.when}</p>

@@ -26,11 +26,11 @@ export function Stars({ w = 1600, h = 620, n = 60 }) {
 export function MeadowBack() {
   return (
     <>
-      <Cloud x={120} y={110} s={0.95} tone="aqua" d={-4} t={21} />
+      <Cloud x={850} y={56} s={0.95} tone="aqua" d={-4} t={21} />
       <Cloud x={620} y={60} s={0.7} tone="blue" d={-9} t={25} />
       <Cloud x={1270} y={120} s={1.1} tone="violet" d={-2} t={23} />
       <Island x={1330} y={250} s={0.72} d={-2} t={8} />
-      <Island x={690} y={170} s={0.36} d={-5} t={7} tones={['lilac', 'cream', 'aqua', 'rose']} />
+      <Island x={890} y={215} s={0.36} d={-5} t={7} tones={['lilac', 'cream', 'aqua', 'rose']} />
       <path d="M-400 900V640C-240 560-100 600 40 560C220 500 340 590 520 560C700 520 820 600 980 570C1160 530 1280 600 1420 560C1580 520 1760 580 2000 540V900Z" fill={g('pink')} />
     </>
   )
@@ -251,13 +251,72 @@ export function MindPlace() {
   )
 }
 
+/** The GiftingCraft stall: handmade flowers and accessories. Only on the About page. */
+export function StallPlace() {
+  const flower = (x, y, len, tone, r = 0) => (
+    <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${r})`}>
+      <g className="st-stallflower">
+        <Tube d={`M0 0V${-len}`} w={7} />
+        <Leaf x={0} y={-len * 0.35} len={34} w={12} r={r < 0 ? -58 : 58} />
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse key={a} cy={-len - 19} rx="13" ry="18" fill={g(tone)} transform={`rotate(${a} 0 ${-len})`} />
+        ))}
+        <circle cy={-len} r="9" fill={g('cream')} />
+      </g>
+    </g>
+  )
+  return (
+    <g>
+      <rect x="6722" y="380" width="16" height="410" fill="#a87470" />
+      <rect x="7182" y="380" width="16" height="410" fill="#a87470" />
+      {/* Accessories on a line: hair bows and a string of beads */}
+      <path d="M6738 470Q6960 512 7182 470" fill="none" stroke="#8f5c58" strokeWidth="4" />
+      {[[6810, 485, 'pink'], [7110, 485, 'lilac']].map(([x, y, tone]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <path d="M0 14C-20-12-44-8-42 14C-44 38-20 40 0 14C20-12 44-8 42 14C44 38 20 40 0 14Z" fill={g(tone)} />
+          <path d="M-4 16L-20 56M4 16L20 56" stroke={g(tone)} strokeWidth="10" strokeLinecap="round" />
+          <circle cy="14" r="9" fill="#fff" opacity="0.8" />
+        </g>
+      ))}
+      {Array.from({ length: 9 }, (_, i) => {
+        const a = (Math.PI * (i + 0.5)) / 9
+        return <circle key={i} cx={6960 - Math.cos(a) * 40} cy={496 + Math.sin(a) * 52} r="8" fill={g(['butter', 'aqua', 'orchid'][i % 3])} />
+      })}
+      {/* Flowers in pots, then the counter in front of them */}
+      {flower(6796, 650, 66, 'pink', -14)}
+      {flower(6826, 650, 88, 'butter', 6)}
+      {flower(6930, 650, 60, 'lilac', -12)}
+      {flower(6962, 650, 74, 'peach', 4)}
+      {flower(6992, 650, 54, 'orchid', 16)}
+      {flower(7096, 650, 84, 'aqua', -6)}
+      {flower(7126, 650, 62, 'pink', 14)}
+      {[6811, 6961, 7111].map((x, i) => (
+        <path key={x} d={`M${x - 40} 632H${x + 40}L${x + 30} 700H${x - 30}Z`} fill={g(['aqua', 'cream', 'butter'][i])} />
+      ))}
+      <rect x="6690" y="694" width="540" height="24" rx="12" fill="#c49088" />
+      <path d="M6712 716H7208V790H6712Z" fill={g('peach')} />
+      {[6778, 6869, 6960, 7051, 7142].map((x) => (
+        <circle key={x} cx={x} cy="753" r="11" fill="#fff" opacity="0.6" />
+      ))}
+      <g className="st-awning">
+        {Array.from({ length: 6 }, (_, i) => {
+          const x = 6678 + i * 94
+          return <path key={x} d={`M${x + 18 - i * 6} 316H${x + 106 - i * 6}L${x + 94} 420A47 34 0 0 1 ${x} 420Z`} fill={i % 2 ? '#fff6ee' : g('pink')} />
+        })}
+      </g>
+      <Sparkle x={6630} y={470} s={1} />
+      <Sparkle x={7300} y={360} s={1.2} d={-1.5} />
+    </g>
+  )
+}
+
 /* ---------- The grove: one bloom per skill, drawn around (0, 0) ---------- */
 
 const petals = (n, tone, r = 44, rx = 20, ry = 34) =>
   Array.from({ length: n }, (_, i) => <ellipse key={i} cy={-r} rx={rx} ry={ry} fill={g(tone)} transform={`rotate(${(360 / n) * i})`} />)
 
 export const BLOOMS = {
-  'UI Design': (
+  'Interaction design': (
     <>
       {petals(8, 'sky', 46, 20, 32)}
       <rect x="-38" y="-30" width="76" height="60" rx="12" fill="#fff" />
@@ -267,14 +326,14 @@ export const BLOOMS = {
       <path d="M-30-20H-6" stroke="#cfc4ee" strokeWidth="6" strokeLinecap="round" />
     </>
   ),
-  'Web Design': (
+  'Information architecture': (
     <>
       {petals(12, 'butter', 52, 14, 28)}
       <circle r="40" fill={g('sky')} />
       <path d="M-40 0H40M0-40C-26-18-26 18 0 40C26 18 26-18 0-40M-34-20H34M-34 20H34" fill="none" stroke="#fff" strokeWidth="4" opacity="0.85" />
     </>
   ),
-  Framer: (
+  Prototyping: (
     <>
       <path d="M0-74L56-18L0 38L-56-18Z" fill={g('orchid')} />
       <path d="M0-74V38M-56-18H56" stroke="#fff" strokeOpacity="0.7" strokeWidth="4" />
@@ -282,14 +341,14 @@ export const BLOOMS = {
       <path d="M-14 58L2 62L-10 74ZM18 74L2 76L16 88Z" fill={g('butter')} />
     </>
   ),
-  Wordpress: (
+  'AI product UX': (
     <>
       {petals(6, 'lilac', 42, 26, 34)}
       <path d="M0-26C-14-40-42-40-52-32V26C-40 18-14 18 0 32C14 18 40 18 52 26V-32C42-40 14-40 0-26Z" fill="#fff" />
       <path d="M0-26V32M-42-18C-32-22-20-20-10-14M-42-2C-32-6-20-4-10 2M42-18C32-22 20-20 10-14M42-2C32-6 20-4 10 2" fill="none" stroke="#a493dc" strokeWidth="4" strokeLinecap="round" />
     </>
   ),
-  Photoshop: (
+  'Design systems': (
     <>
       {[['aqua', 26], ['pink', 8], ['cream', -10]].map(([tone, y], i) => (
         <g key={tone} transform={`translate(0 ${y})`}>
@@ -299,7 +358,7 @@ export const BLOOMS = {
       ))}
     </>
   ),
-  Illustration: (
+  'Product design': (
     <>
       {petals(5, 'pink', 30, 24, 30)}
       <rect x="-13" y="-52" width="26" height="66" rx="4" fill={g('butter')} />

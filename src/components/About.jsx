@@ -120,7 +120,7 @@ function About() {
 
         <div className="about-copy">
           <p>
-            Hi, I’m Kanchan! I’m a UX designer specializing in{' '}
+            Hi, I’m Kanchan! I’m a Product Designer specializing in{' '}
             <strong>complex products, AI tools, and technical systems</strong>. I work in the
             gap between infrastructure and the people who have to use it.{' '}
             <strong>Impact, clarity, and problem-solving</strong> are why I became a designer in
@@ -178,7 +178,6 @@ function About() {
                       In February 2022, after facing 2–3 initial rejections, I secured a graphic
                       design internship. I put everything into my work. Within just two months,
                       the team offered me a full-time role. Six months later, I was promoted.
-                      Another six months later, I earned my first salary hike.
                     </p>
                     <p>
                       By this point, I had naturally transitioned into website design. I loved
@@ -225,22 +224,10 @@ function About() {
             <div className="am-para">
               <p>
                 Studying psychology while designing enterprise systems became my ultimate unfair
-                advantage. As a UX designer, understanding human behavior allowed me to design
+                advantage. As a Product Designer, understanding human behavior allowed me to design
                 with profound empathy. I began building interfaces that systematically eliminated
                 cognitive load, ensuring users felt completely unburdened and at ease while
                 navigating complex software.
-              </p>
-              <p>
-                I put these exact behavioral principles into practice on{' '}
-                <strong>Helpline Club</strong>, our Voice AI platform, delivering some of my
-                finest architecture work. My contributions drove massive business value,
-                translating into a <strong>90% salary hike</strong> in my first year and a half,
-                followed by a <strong>70% hike</strong> in my second year.
-              </p>
-              <p>
-                After driving massive growth at HestaBit, I am now looking for my next
-                challenge—ready to bring my experience in complex systems and human psychology to
-                a high-impact product team.
               </p>
               <p>
                 With AI reshaping everything, I believe in this craft more than ever. The
@@ -289,19 +276,6 @@ function About() {
                   rel="noopener noreferrer"
                 >
                   <span className="connect-text">@KanchanS19</span>
-                  <ExternalIcon />
-                </a>
-              </li>
-              <li className="connect-row">
-                <span className="connect-label">Behance</span>
-                <span className="connect-line" aria-hidden="true" />
-                <a
-                  className="connect-value"
-                  href="https://www.behance.net/kanchansingh11"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="connect-text">@kanchansingh11</span>
                   <ExternalIcon />
                 </a>
               </li>

@@ -5,25 +5,34 @@ export const navLinks = [
   { label: 'Home', href: '#top' },
   { label: 'Work', href: '#work' },
   { label: 'Process', href: '#process' },
-  { label: 'About', href: '#about-me' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kanchan-singh-b3b002236', icon: '/mdi_linkedin.svg' },
   { label: 'Dribbble', href: 'https://dribbble.com/KanchanS19', icon: '/home/icon-dribbble.svg' },
-  { label: 'Behance', href: 'https://www.behance.net/kanchansingh11', icon: '/mage_behance.svg' },
 ]
 
 export const featuredProjects = [
+  {
+    projectId: 2,
+    title: 'Gaia',
+    category: 'AI Hiring Campaign Platform',
+    description:
+      'Launching a hiring campaign hides a long chain of decisions. As one of four designers, I helped turn a heavy setup form into a guided path.',
+    tags: 'AI • SaaS • Enterprise',
+    image: '/home/project-gaia.webp',
+    background: '#fffbf3',
+  },
   {
     projectId: 3,
     title: 'Y22 AI',
     category: 'AI Sales Intelligence Platform',
     description:
-      'Designed an AI-powered coaching platform that analyzes sales conversations, scores performance, and helps teams close more deals.',
+      'Many sales reps practise on real customers. I designed a coaching loop where they rehearse with an AI prospect, see how they did, and know what to work on next.',
     tags: 'AI • SaaS • Enterprise',
-    image: '/home/project-y22.png',
+    image: '/home/project-y22.webp',
     background: '#edfcf5',
   },
   {
@@ -31,29 +40,20 @@ export const featuredProjects = [
     title: 'Helpline Club',
     category: 'Voice-first AI Companion',
     description:
-      'Created a personalized AI helpline experience where users can call specialized AI personas for emotional support, coaching, and everyday guidance.',
+      'An AI companion has to feel human and still work as a business. As the only designer, I kept the call at the centre and the coins and streaks easy to understand.',
     tags: 'AI • Mobile App',
-    image: '/home/project-helpline.png',
+    image: '/home/project-helpline.webp',
     background: '#f8f3ff',
   },
   {
-    projectId: 2,
-    title: 'Gaia',
-    category: 'AI Hiring Campaign Platform',
-    description:
-      'A self-serve hiring platform that brings campaign creation, AI recommendations, targeting, budgeting, approvals, and analytics into one experience.',
-    tags: 'AI • SaaS • Enterprise',
-    image: '/home/project-gaia.png',
-    background: '#fffbf3',
-  },
-  {
     projectId: 4,
+    experiment: true, // shown apart from the main case studies
     title: 'Career Compass AI',
-    category: 'AI Career Navigation',
+    category: 'AI Career Navigation Concept',
     description:
-      'Helping students discover career paths, identify skill gaps, and receive personalized learning roadmaps powered by AI.',
+      'A three-day hackathon concept that connects skill gaps, learning, coaching and job readiness, so people always know their next step.',
     tags: 'AI • EdTech',
-    image: '/home/project-career-compass.png',
+    image: '/home/project-career-compass.webp',
     background: '#f1fbff',
   },
 ]
@@ -61,59 +61,41 @@ export const featuredProjects = [
 export const processSteps = [
   {
     number: '01',
-    title: 'Problem Framing',
-    body: 'I explore insights, and market context to clearly define the problem. Research findings are translated into ideas that shape direction, inform decisions, and establish a strong foundation for the project.',
+    title: 'Start with the decision',
+    body: 'Gaia’s first setup form showed every control at once, and it felt heavy. We changed it to ask for one kind of decision at a time.',
     icon: '/home/process-1.svg',
     background: '#fbebea',
   },
   {
     number: '02',
-    title: 'Shaping the Idea',
-    body: 'Here, I refine initial ideas into clear concepts by aligning strategy and creativity. I develop structural directions that balance innovation with feasibility, while supporting both brand goals and user expectations.',
+    title: 'Look past the main screen',
+    body: 'Y22 AI began as a conversation tool. I gave the feedback after the call the same weight, because that’s where a rep learns what to change.',
     icon: '/home/process-2.svg',
     background: '#dbf5f0',
   },
   {
     number: '03',
-    title: 'Testing the Experience',
-    body: 'In this phase, I bring concepts to life through prototyping and real-world testing. I validate functionality, usability, and clarity by iterating on feedback, refining details, and resolving issues before final delivery.',
+    title: 'Explain it when it matters',
+    body: 'Helpline Club’s coins and streaks were easy to confuse. Now each one explains itself when you tap it, not before.',
     icon: '/home/process-3.svg',
     background: '#ffe3fb',
-  },
-  {
-    number: '04',
-    title: 'Polishing the Outcome',
-    body: 'In the final stage of design, thorough attention is given to refine the product, ensuring it meets high standards of quality and functionality through testing, tweaking, and iteration to address any remaining issues.',
-    icon: '/home/process-4.svg',
-    background: '#e3f2ff',
   },
 ]
 
 export const facts = [
-  { value: '3+', label: 'Years Designing Digital Products', color: '#fbebea' },
-  { value: '15+', label: 'Products Designed', color: '#e3e3ff' },
-  { value: '8+', label: 'AI and SaaS Projects', color: '#e3f2ff' },
-  { value: '20+', label: 'User Flow Designed', color: '#dbf5f0' },
-  { value: '100+', label: 'High Fidelity Screens', color: '#ffe3fb' },
+  { value: '10+', label: 'Enterprise products at HestaBit', color: '#e3e3ff' },
+  { value: '6', label: 'AI applications among them', color: '#e3f2ff' },
+  { value: '80+', label: 'Components in a shared system', color: '#ffe3fb' },
 ]
 
+// `sign` is the label split over the lines of the sign in front of each plant; `height` is the plant's.
 export const skills = [
-  { label: 'UI Design', value: 95, color: '#e3f2ff' },
-  { label: 'Web Design', value: 97, color: '#e9fac0' },
-  { label: 'Framer', value: 85, color: '#ffe3fb' },
-  { label: 'Wordpress', value: 80, color: '#e3e3ff' },
-  { label: 'Photoshop', value: 90, color: '#dbf5f0' },
-  { label: 'Illustration', value: 65, color: '#ffe7a9' },
-]
-
-export const capabilities = [
-  { label: 'Mobile Design', icon: '/home/cap-1.svg' },
-  { label: 'UX & Product Design', icon: '/home/cap-2.svg' },
-  { label: 'Identity & Branding', icon: '/home/cap-3.svg' },
-  { label: 'Illustration', icon: '/home/cap-4.svg' },
-  { label: 'Web Development', icon: '/home/cap-5.svg' },
-  { label: 'Shopify Integration', icon: '/home/cap-6.svg' },
-  { label: 'Digital Solutions', icon: '/home/cap-7.svg' },
+  { label: 'Product design', sign: ['Product', 'design'], height: 364 },
+  { label: 'Interaction design', sign: ['Interaction', 'design'], height: 410 },
+  { label: 'Information architecture', sign: ['Information', 'architecture'], height: 340 },
+  { label: 'AI product UX', sign: ['AI product', 'UX'], height: 400 },
+  { label: 'Design systems', sign: ['Design', 'systems'], height: 352 },
+  { label: 'Prototyping', sign: ['Prototyping'], height: 384 },
 ]
 
 export const contactEmail = 'kanchandecember2002@gmail.com'
