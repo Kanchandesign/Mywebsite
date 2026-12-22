@@ -20,10 +20,9 @@ export const routes = [
   },
   {
     path: casePaths[2],
-    page: 'case',
-    id: 2,
+    page: 'gaia',
     title: 'Gaia case study | Kanchan Singh, Product Designer',
-    description: 'Making a complex, AI-assisted hiring platform feel like one clear path: the decisions, the trade-offs and what I’d do differently.',
+    description: 'Four roles, one campaign, and a clear answer to “whose turn is it?” How two of us designed Gaia, a hiring campaign platform with help from AI.',
     image: '/share/gaia.jpg',
   },
   {
@@ -36,10 +35,9 @@ export const routes = [
   },
   {
     path: casePaths[1],
-    page: 'case',
-    id: 1,
+    page: 'helpline',
     title: 'Helpline Club case study | Kanchan Singh, Product Designer',
-    description: 'Designing a voice-first AI companion where the call comes first, and coins and streaks stay easy to understand.',
+    description: 'An AI that calls you, instead of another chat window. How I designed Helpline Club, a voice app where people ring an AI persona, and it can ring them.',
     image: '/share/helpline-club.jpg',
   },
   {

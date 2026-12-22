@@ -2,13 +2,13 @@ import { useRef } from 'react'
 import '../story/Story.css'
 import '../case/CasePage.css'
 import './AboutStory.css'
+import { SiteFooter } from '../case/frame'
 import { animateOpening, animateReading, animateTrail, BigTitle, LitText, scrub, Scribble, TrailRail, usePageMotion } from '../case/kit'
-import { connect, detours, highlights, photos, Rich, today } from '../components-home/aboutData'
+import { detours, highlights, photos, Rich, today } from '../components-home/aboutData'
 import { BlockTree, Cloud, IllustrationDefs } from '../components-home/illustrations/parts'
 import { CityPlace, MindPlace, MissionIsland, SparkPlace, StallPlace, StormPlace } from '../story/art'
 import { createWalker, each, gsap, useMotionPreference } from '../story/motion'
 import SiteNav from '../story/SiteNav'
-import { MotionSwitch, StoryLink } from '../story/ui'
 import Walker from '../story/Walker'
 
 // The four places of the homepage's detours road and the stall that follows them, each seen through its own window
@@ -186,39 +186,9 @@ function AboutStory() {
             ))}
           </div>
         </section>
-
-        <section className="cp-end ab-connect" aria-labelledby="ab-connect">
-          <div className="cp-wrap ab-connect__grid">
-            <div>
-              <h2 id="ab-connect" className="cp-h2">
-                Let’s connect!
-              </h2>
-              <p className="cp-text">I’m looking for my next full-time product design role. If your product is complicated, even better.</p>
-              <p className="st-actions">
-                <StoryLink href={connect[0].href}>Email me</StoryLink>
-                <StoryLink href="/resume.pdf?v=20261222" newTab quiet>
-                  View resume
-                </StoryLink>
-              </p>
-            </div>
-            <ul className="ab-links">
-              {connect.map((c) => (
-                <li key={c.label}>
-                  <a href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                    <span>{c.label}</span>
-                    <strong>{c.value}</strong>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="cp-wrap cp-end__row">
-            <p>© {new Date().getFullYear()} Kanchan Singh. All rights reserved.</p>
-            <MotionSwitch live={live} setLive={setLive} />
-          </div>
-        </section>
       </main>
+
+      <SiteFooter live={live} setLive={setLive} />
     </div>
   )
 }

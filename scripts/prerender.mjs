@@ -9,7 +9,7 @@ const { casePaths, render, routes, SITE } = await import(pathToFileURL(path.reso
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 const manifest = JSON.parse(await readFile(path.join(dist, '.vite/manifest.json'), 'utf8'))
 
-const ENTRY = { home: 'src/story/Story.jsx', case: 'src/case/CasePage.jsx', about: 'src/about/AboutStory.jsx' }
+const ENTRY = { home: 'src/story/Story.jsx', case: 'src/case/CasePage.jsx', gaia: 'src/case/GaiaPage.jsx', helpline: 'src/case/HelplinePage.jsx', about: 'src/about/AboutStory.jsx' }
 
 /** The scripts and styles one page needs, so they load with the HTML instead of after it. */
 function assets(key, seen = new Set(), css = new Set()) {
@@ -25,7 +25,8 @@ const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 
 function swap(html, pattern, value) {
   if (!pattern.test(html)) throw new Error(`index.html is missing ${pattern}`)
-  return html.replace(pattern, (_, before, after = '') => before + escape(value) + after)
+  // With no second group, the next argument is the match's position (a number), not text
+  return html.replace(pattern, (_, before, after) => before + escape(value) + (typeof after === 'string' ? after : ''))
 }
 
 // index.html redirects old links with its own copy of these addresses: stop if the two disagree
@@ -53,6 +54,19 @@ for (const route of routes) {
   const body = await render(route)
   html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
   if (!html.includes(body)) throw new Error('index.html has no empty #root')
+  for (const tag of [
+    `<title>${escape(route.title)}</title>`,
+    `name="description" content="${escape(route.description)}"`,
+    `rel="canonical" href="${SITE + route.path}"`,
+    `property="og:url" content="${SITE + route.path}"`,
+    ...['property="og', 'name="twitter'].flatMap((kind) => [
+      `${kind}:title" content="${escape(route.title)}"`,
+      `${kind}:description" content="${escape(route.description)}"`,
+      `${kind}:image" content="${SITE + route.image}"`,
+    ]),
+  ]) {
+    if (!html.includes(tag)) throw new Error(`${route.path} has the wrong ${tag}`)
+  }
   const file = path.join(dist, route.path, 'index.html')
   await mkdir(path.dirname(file), { recursive: true })
   await writeFile(file, html)

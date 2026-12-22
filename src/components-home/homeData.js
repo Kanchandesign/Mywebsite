@@ -20,7 +20,7 @@ export const featuredProjects = [
     title: 'Gaia',
     category: 'AI Hiring Campaign Platform',
     description:
-      'Launching a hiring campaign hides a long chain of decisions. As one of four designers, I helped turn a heavy setup form into a guided path.',
+      'Four roles share one hiring campaign. As one of two core designers, I helped make it clear whose turn it is.',
     tags: 'AI • SaaS • Enterprise',
     image: '/home/project-gaia.webp',
     background: '#fffbf3',
@@ -62,7 +62,7 @@ export const processSteps = [
   {
     number: '01',
     title: 'Start with the decision',
-    body: 'Gaia’s first setup form showed every control at once, and it felt heavy. We changed it to ask for one kind of decision at a time.',
+    body: 'In Gaia, we wrote down the question each role was asking, then checked every screen against it.',
     icon: '/home/process-1.svg',
     background: '#fbebea',
   },
