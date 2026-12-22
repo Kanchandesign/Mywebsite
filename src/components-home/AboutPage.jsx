@@ -110,7 +110,7 @@ function AboutPage() {
               <img className="h-badge__icon" src="/home/envelope.svg" alt="" width="28" height="19" />
             </a>
             <p className="h-aboutpage__note">If you read this far — yay let’s be friends!</p>
-            <Button href="/resume.pdf?v=20261223" target="_blank" rel="noopener noreferrer">
+            <Button href="/resume.pdf?v=20261224" target="_blank" rel="noopener noreferrer">
               View Resume
             </Button>
           </div>

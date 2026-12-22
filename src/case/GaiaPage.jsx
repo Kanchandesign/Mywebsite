@@ -93,6 +93,7 @@ function GaiaPage() {
     >
       <Section id="g-problem">
         <h2>Posting a job sounds simple. It wasn’t.</h2>
+        <p>Gaia began as a working product called Socially Recruited. We redesigned and expanded it, adding most of the features shown here.</p>
         <p>A recruiter wants to advertise a role and reach the right people. Behind that sat targeting, budgets, approvals, permissions, AI credits and scheduling.</p>
         <p>Customers relied heavily on support to create and manage campaigns. The business wanted that to change, and wanted one product flexible enough for agencies, organisations and individual recruiters.</p>
         <p>So we had two needs pulling against each other. Recruiters needed to launch with confidence, without learning how an advertising system works. The business needed that system’s full range.</p>
@@ -413,7 +414,8 @@ function GaiaPage() {
       </Section>
       <Section id="g-limits">
         <h2>What guided us, and what I can’t claim</h2>
-        <p>Our decisions drew on product requirements, stakeholder knowledge, engineering feedback and the tools we studied. We had no formal user interviews, usability tests or analytics.</p>
+        <p>Our decisions drew on product requirements, stakeholder knowledge, engineering feedback and the tools we studied. The client tested the product while we were still designing, and we changed the designs based on what they found.</p>
+        <p>We had no formal user interviews, usability tests with recruiters, or analytics.</p>
         <p>So I can show you why the design works the way it does. I can’t tell you that it reduced support requests or helped people finish more campaigns, because I never saw that data.</p>
       </Section>
       <Section id="g-next">

@@ -3,7 +3,7 @@ import './SiteNav.css'
 const LINKS = [
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/about' },
-  { label: 'Resume', href: '/resume.pdf?v=20261223', newTab: true },
+  { label: 'Resume', href: '/resume.pdf?v=20261224', newTab: true },
   { label: 'Contact', href: '/#contact' },
 ]
 

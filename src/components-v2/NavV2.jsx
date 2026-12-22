@@ -6,7 +6,7 @@ function NavV2() {
         <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="/resume.pdf?v=20261223" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="/resume.pdf?v=20261224" target="_blank" rel="noopener noreferrer">Resume</a>
       </div>
     </nav>
   )

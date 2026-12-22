@@ -88,7 +88,7 @@ export function SiteFooter({ live, setLive }) {
           <p className="cp-text">If you’re hiring for AI, SaaS or complex products, I’d love to talk.</p>
           <p className="st-actions">
             <StoryLink href={connect[0].href}>Email me</StoryLink>
-            <StoryLink href="/resume.pdf?v=20261223" newTab quiet>
+            <StoryLink href="/resume.pdf?v=20261224" newTab quiet>
               View resume
             </StoryLink>
           </p>
