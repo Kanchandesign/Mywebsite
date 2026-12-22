@@ -1,5 +1,5 @@
 import Chapter from '../Chapter'
-import { beat, draw, gsap } from '../motion'
+import { draw, gsap } from '../motion'
 import { MeadowBack, MeadowFront, MeadowGround, MeadowMid, World } from '../art'
 import Designer from '../../components-home/illustrations/Designer'
 import { Glow, Sparkle } from '../../components-home/illustrations/parts'
@@ -25,16 +25,15 @@ function build({ tl, stage, onCleanup }) {
 
   // The pen line leaves the page, touches the ground and becomes the road.
   draw(tl, '.st-roadline path', 0.05, 0.75)
-  tl.to('.st-hello__line--1', { xPercent: -40, autoAlpha: 0, duration: 0.45, ease: 'power1.in' }, 0.25)
-    .to('.st-hello__line--2', { xPercent: -55, autoAlpha: 0, duration: 0.45, ease: 'power1.in' }, 0.32)
-    .to('.st-hello__line--3', { xPercent: -70, autoAlpha: 0, duration: 0.45, ease: 'power1.in' }, 0.39)
-    .to('.st-hello__rest', { y: 60, autoAlpha: 0, duration: 0.3 }, 0.12)
-    .to('.st-sun', { yPercent: -60, duration: 1.5 }, 0)
-    .to('.st-d0', { scale: 1.06, duration: 1.5 }, 0)
-    .to('.st-d1', { scale: 1.16, duration: 1.5 }, 0)
-    .to('.st-d2', { scale: 1.34, duration: 1.5 }, 0)
-    .to('.st-d3', { scale: 2.3, yPercent: 24, duration: 1.3, ease: 'power1.in' }, 0)
-  beat(tl, '.st-opening-out', 0.7)
+  tl.to('.st-hello__line--1', { xPercent: -40, autoAlpha: 0, duration: 0.42, ease: 'power1.in' }, 0.36)
+    .to('.st-hello__line--2', { xPercent: -55, autoAlpha: 0, duration: 0.42, ease: 'power1.in' }, 0.42)
+    .to('.st-hello__line--3', { xPercent: -70, autoAlpha: 0, duration: 0.42, ease: 'power1.in' }, 0.48)
+    .to('.st-hello__rest', { y: 60, autoAlpha: 0, duration: 0.3 }, 0.24)
+    .to('.st-sun', { yPercent: -60, duration: 0.9 }, 0)
+    .to('.st-d0', { scale: 1.06, duration: 0.9 }, 0)
+    .to('.st-d1', { scale: 1.16, duration: 0.9 }, 0)
+    .to('.st-d2', { scale: 1.34, duration: 0.9 }, 0)
+    .to('.st-d3', { scale: 1.8, yPercent: 16, duration: 0.9, ease: 'power1.in' }, 0)
   return stage
 }
 
@@ -68,7 +67,7 @@ const art = (
 
 function Opening({ live }) {
   return (
-    <Chapter id="top" title="Introduction" first live={live} content={1.5} build={build} art={art}>
+    <Chapter id="top" title="Introduction" first live={live} content={0.9} build={build} art={art}>
       <div className="st-hello">
         <p className="st-hand st-hello__fade st-hello__rest">Hello! I’m Kanchan Singh.</p>
         <h1 className="st-title st-title--xl">
@@ -94,9 +93,6 @@ function Opening({ live }) {
           </div>
         </div>
       </div>
-      <p className="st-opening-out st-title st-only-live">
-        <span>Follow the line.</span>
-      </p>
     </Chapter>
   )
 }

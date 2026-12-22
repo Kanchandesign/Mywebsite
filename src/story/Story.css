@@ -304,7 +304,6 @@ html:has(.story) {
 .st-hello__rest { display: flex; flex-direction: column; gap: 26px; }
 .is-live .st-hello { position: absolute; left: var(--edge); top: 14%; width: min(50vw, 960px); }
 .is-live .st-hello .st-text { max-width: 27em; }
-.is-live .st-opening-out { position: absolute; left: var(--edge); top: 30%; }
 
 /* The detours */
 .st-walkman { position: absolute; left: 0; bottom: calc(96 * var(--u)); width: calc(190 * var(--u)); margin-left: calc(-95 * var(--u)); }
@@ -446,7 +445,6 @@ html:has(.story) {
   .story.is-live .st-about { --u: calc(100lvh * 0.7 / 900); }
   /* The mountain rises behind the words here */
   .is-live .st-journey .st-copy { background: linear-gradient(#33296e 0%, #33296ed9 32%, #33296e00 48%); }
-  .is-live .st-opening-out { top: 15%; font-size: 52px; }
 
   .is-live .st-beat--side,
   .is-live .st-mission,
