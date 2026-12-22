@@ -6,7 +6,7 @@ function ContactV2() {
         <a href="mailto:kanchandecember2002@gmail.com">kanchandecember2002@gmail.com</a>
       </h2>
       <div className="v2-contact__socials">
-        <a href="/resume.pdf?v=20261222" target="_blank" rel="noopener noreferrer" aria-label="Resume">
+        <a href="/resume.pdf?v=20261223" target="_blank" rel="noopener noreferrer" aria-label="Resume">
           <img src="/mdi_resume.svg" alt="Resume" width="18" height="18" />
         </a>
         <a href="https://www.linkedin.com/in/kanchan-singh-b3b002236" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">

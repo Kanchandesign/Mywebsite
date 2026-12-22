@@ -54,9 +54,9 @@ export const climb = [
   },
   {
     when: 'April 2023 – July 2026',
-    title: 'Product Designer',
+    title: 'UI/UX Designer',
     place: 'HestaBit, Noida',
-    body: 'Designed enterprise web and mobile products from requirements to QA, six of them AI applications. I also built the shared component system that kept them consistent.',
+    body: 'Designed enterprise web and mobile products from requirements to QA, six of them AI applications. I also helped build a shared component library for Gaia.',
   },
   {
     when: 'July 2026',
